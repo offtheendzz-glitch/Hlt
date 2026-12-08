@@ -1,0 +1,92 @@
+settings:
+  menu-title: "&8&lHLT - PLAYER PROFILE"
+  menu-size: 54
+  default-rating: 1000
+  kill-rating-base: 25
+  death-rating-loss: 15
+  anti-farm-minutes: 5
+
+# LuckPerms group names are matched case-insensitively.
+# These colors are for the rank prefix/name display managed through TAB placeholders.
+rank-colors:
+  member: "#AAAAAA"
+  vip: "#55FF55"
+  vipplus: "#00FFAA"
+  mvp: "#55AAFF"
+  mvpplus: "#00AAFF"
+  elite: "#AA55FF"
+  hero: "#FF55AA"
+  legend: "#FFD700"
+  king: "#FF304F"
+  owner: "#FF0000"
+
+# HLT PvP tiers are separate from LuckPerms ranks.
+hlt-tiers:
+  rookie:
+    min-rating: 0
+    display: "&7ROOKIE"
+    color: "#AAAAAA"
+  advanced:
+    min-rating: 1200
+    display: "&bADVANCED"
+    color: "#55AAFF"
+  pro:
+    min-rating: 1500
+    display: "&aPRO"
+    color: "#55FF55"
+  expert:
+    min-rating: 1800
+    display: "&5EXPERT"
+    color: "#AA55FF"
+  master:
+    min-rating: 2100
+    display: "&6MASTER"
+    color: "#FFD700"
+  grandmaster:
+    min-rating: 2400
+    display: "&cGRANDMASTER"
+    color: "#FF304F"
+
+customization:
+  allow-player-color: true
+  allow-player-icon: true
+  default-color: "#FFFFFF"
+  default-icon: "⚔"
+  sword-icons:
+    - "⚔"
+    - "🗡"
+    - "♜"
+    - "♛"
+    - "✦"
+    - "❖"
+    - "➳"
+    - "☠"
+    - "⚡"
+    - "✧"
+    - "⛨"
+    - "✪"
+    - "➤"
+    - "♦"
+    - "♞"
+  colors:
+    - "#FFFFFF"
+    - "#FF3030"
+    - "#FF8C24"
+    - "#FFD700"
+    - "#35D05B"
+    - "#269BFF"
+    - "#A855F7"
+    - "#FF69B4"
+    - "#AAAAAA"
+    - "#35E0D0"
+
+tab:
+  # Use these placeholders in TAB's groups.yml / config.yml.
+  # HLT itself does not overwrite LuckPerms prefixes.
+  enabled: true
+  format: "%hlt_tier_color%%hlt_tier% &f%player%"
+
+messages:
+  no-permission: "&cBạn không có quyền sử dụng lệnh này."
+  player-only: "&cLệnh này chỉ dành cho người chơi."
+  reload: "&aĐã tải lại cấu hình HLT."
