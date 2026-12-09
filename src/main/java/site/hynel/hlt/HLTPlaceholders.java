@@ -37,7 +37,7 @@ public final class HLTPlaceholders extends PlaceholderExpansion {
 
     private String display(PlayerData data) {
         String icon = data.icon == null || data.icon.isBlank() ? "🗡" : data.icon;
-        String color = HLTPlugin.hex(data.color);
+        String color = plugin.tierColor(data.rating);
         String format = plugin.getConfig().getString("tab.hlt-format", "&f{icon} HLT {color}{tier}");
         return HLTPlugin.color(format
             .replace("{icon}", icon)

@@ -115,7 +115,7 @@ public final class HLTNametagManager implements Listener {
         PlayerData data = plugin.data().get(player.getUniqueId());
         String format = plugin.getConfig().getString("tab.hlt-format", "&f{icon} HLT {color}{tier}");
         String icon = data.icon == null || data.icon.isBlank() ? "🗡" : data.icon;
-        String color = HLTPlugin.hex(data.color);
+        String color = plugin.tierColor(data.rating);
         String rendered = format.replace("{icon}", icon)
             .replace("{color}", color)
             .replace("{tier}", plugin.tierName(data.rating))

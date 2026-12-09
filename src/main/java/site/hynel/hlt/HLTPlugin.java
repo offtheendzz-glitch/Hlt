@@ -66,17 +66,17 @@ public final class HLTPlugin extends JavaPlugin {
         } catch (Exception exception) {
             getLogger().warning("Could not load bundled config defaults: " + exception.getMessage());
         }
-        // 1.1.0 used named tiers; 1.2.0 uses numeric tiers 1-10.
-        if (getConfig().getConfigurationSection("hlt-tiers") != null) {
-            boolean numeric = getConfig().getConfigurationSection("hlt-tiers").getKeys(false).stream()
-                .allMatch(key -> key.matches("\\d+"));
-            if (!numeric) {
-                getConfig().set("hlt-tiers", null);
-                var defaultTiers = defaults.getConfigurationSection("hlt-tiers");
-                if (defaultTiers != null) {
-                    for (String key : defaultTiers.getKeys(false)) {
-                        getConfig().set("hlt-tiers." + key, defaultTiers.getConfigurationSection(key).getValues(false));
-                    }
+        // Migrate older named / 10-tier configs to the 5-tier ENDMC rank scale.
+        var currentTiers = getConfig().getConfigurationSection("hlt-tiers");
+        boolean migrateTiers = currentTiers == null
+            || currentTiers.getKeys(false).stream().anyMatch(key -> !key.matches("[1-5]"))
+            || !currentTiers.getKeys(false).containsAll(java.util.Set.of("1", "2", "3", "4", "5"));
+        if (migrateTiers) {
+            getConfig().set("hlt-tiers", null);
+            var defaultTiers = defaults.getConfigurationSection("hlt-tiers");
+            if (defaultTiers != null) {
+                for (String key : defaultTiers.getKeys(false)) {
+                    getConfig().set("hlt-tiers." + key, defaultTiers.getConfigurationSection(key).getValues(false));
                 }
             }
         }
@@ -89,16 +89,21 @@ public final class HLTPlugin extends JavaPlugin {
     public HLTMenu menu() { return menu; }
     public HLTNametagManager nametagManager() { return nametagManager; }
 
+    /** HLT 5 is the entry tier; HLT 1 is the highest tier. */
     public int tierLevel(int rating) {
-        int selected = 1;
+        int selected = 5;
         if (getConfig().getConfigurationSection("hlt-tiers") == null) return selected;
         for (String key : getConfig().getConfigurationSection("hlt-tiers").getKeys(false)) {
             try {
                 int level = Integer.parseInt(key);
-                if (rating >= getConfig().getInt("hlt-tiers." + key + ".min-rating") && level > selected) selected = level;
+                if (level >= 1 && level <= 5
+                    && rating >= getConfig().getInt("hlt-tiers." + key + ".min-rating")
+                    && level < selected) {
+                    selected = level;
+                }
             } catch (NumberFormatException ignored) { }
         }
-        return Math.min(10, selected);
+        return selected;
     }
 
     public String tierName(int rating) { return String.valueOf(tierLevel(rating)); }
