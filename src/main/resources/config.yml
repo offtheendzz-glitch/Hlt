@@ -5,7 +5,6 @@ settings:
   death-rating-loss: 15
   anti-farm-minutes: 5
   leaderboard-size: 10
-  nametag-update-ticks: 10
 
 rank-colors:
   member: "#AAAAAA"
@@ -32,15 +31,9 @@ hlt-tiers:
   9: { min-rating: 3300, color: "#FF304F" }
   10: { min-rating: 3600, color: "#FFD700" }
 
-nametag:
-  enabled: true
-  # Uses LuckPerms prefix + the player's current name on line 1.
-  line1-fallback: "&f"
-  line2-format: "&f🗡 HLT {tier}"
-  line-spacing: 0.27
-  height: 2.35
-  see-through: true
-  shadow: true
+tab:
+  # Placeholder %hlt_display% (or %hlt_line%) for TAB. Put it below your money line.
+  hlt-format: "&f{icon} HLT {color}{tier}"
 
 effects:
   death-lightning:
