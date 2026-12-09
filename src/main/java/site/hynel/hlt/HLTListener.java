@@ -31,6 +31,7 @@ public final class HLTListener implements Listener {
             PlayerData kd = plugin.data().get(killer.getUniqueId());
             kd.kills++;
             kd.streak++;
+            playKillSound(killer);
             kd.bestStreak = Math.max(kd.bestStreak, kd.streak);
 
             long now = System.currentTimeMillis();
@@ -54,5 +55,29 @@ public final class HLTListener implements Listener {
         }
         plugin.data().save(vd);
     }
+    private void playKillSound(Player killer) {
+        if (!plugin.getConfig().getBoolean("effects.kill-sound.enabled", true)) return;
+        playConfiguredSound(killer, "effects.kill-sound.primary", "ENTITY_PLAYER_ATTACK_STRONG",
+            "effects.kill-sound.primary-volume", 0.9f,
+            "effects.kill-sound.primary-pitch", 0.75f);
+        playConfiguredSound(killer, "effects.kill-sound.secondary", "ENTITY_ENDER_DRAGON_GROWL",
+            "effects.kill-sound.secondary-volume", 0.35f,
+            "effects.kill-sound.secondary-pitch", 1.65f);
+    }
+
+    private void playConfiguredSound(Player player, String soundPath, String fallback,
+                                     String volumePath, float defaultVolume,
+                                     String pitchPath, float defaultPitch) {
+        String name = plugin.getConfig().getString(soundPath, fallback);
+        try {
+            org.bukkit.Sound sound = org.bukkit.Sound.valueOf(name.toUpperCase(java.util.Locale.ROOT));
+            float volume = (float) plugin.getConfig().getDouble(volumePath, defaultVolume);
+            float pitch = (float) plugin.getConfig().getDouble(pitchPath, defaultPitch);
+            player.playSound(player.getLocation(), sound, volume, pitch);
+        } catch (IllegalArgumentException ex) {
+            plugin.getLogger().warning("Invalid kill sound '" + name + "' at " + soundPath);
+        }
+    }
+
 }
 
