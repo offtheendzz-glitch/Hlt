@@ -1,20 +1,18 @@
-# HLT 1.1.0
+# HLT 1.2.0 source
 
-HLT PvP statistics and profile plugin for Paper.
+Paper plugin upgrade based on the supplied HLT 1.1.0 source. Existing `playerdata.yml` fields are preserved: rating, kills, deaths, streak, best-streak, icon and color.
 
-## Included
-- `/hlt` 54-slot profile GUI, PvP stats and rating leaderboard.
-- Kill/death tracking, killstreak and best streak.
-- Configurable rating gain/loss and same-victim anti-farm cooldown.
-- Player-selectable icon and color stored in `playerdata.yml`.
-- PlaceholderAPI: `%hlt_rating%`, `%hlt_kills%`, `%hlt_deaths%`, `%hlt_kd%`, `%hlt_streak%`, `%hlt_beststreak%`, `%hlt_tier%`, `%hlt_tier_color%`, `%hlt_icon%`, `%hlt_color%`.
-- `/hlt reload`.
+## Features
+- 10 configurable rating tiers and the requested HEX palette.
+- Two floating TextDisplay nametag lines: LuckPerms prefix + player name, then `🗡 HLT <tier>`.
+- PlaceholderAPI: `%hlt_rating%`, `%hlt_kills%`, `%hlt_deaths%`, `%hlt_kd%`, `%hlt_streak%`, `%hlt_beststreak%`, `%hlt_tier%`, `%hlt_tier_color%`, `%hlt_icon%` (also keeps `%hlt_color%`).
+- Cosmetic lightning effect on PvP deaths; it does not deal damage or start fire.
+- Existing menu, rating changes, anti-farm and YAML storage retained.
 
 ## Build
-Requires JDK 25 and Gradle 9.1+.
-Run `gradle build`; output is in `build/libs/`.
+Requires JDK 25 and Gradle 8.14+ (or compatible Gradle supporting Java 25 toolchains). Run `gradle clean build`; output: `build/libs/HLT-1.2.0.jar`.
 
-## Notes
-- This source does not automatically rewrite TAB or LuckPerms nametags. Use TAB formatting with the HLT placeholders and your existing LuckPerms prefix, so HLT does not overwrite rank prefixes.
-- Rating is a simple configurable fixed gain/loss system, not a competitive Elo formula.
-- Compile against the Paper API version used by your server. The `26.3.build.+` dependency must exist in the configured Paper repository.
+Install PlaceholderAPI and LuckPerms for their integrations. TAB remains supported for its scoreboard. Do not configure another plugin to create an additional HLT hologram.
+
+## Important nametag note
+The two lines are separate floating TextDisplay entities, not scoreboard teams, so HLT does not take over TAB's team entries. The normal Minecraft player nameplate may still be visible depending on server/client/TAB nametag settings; hide the vanilla nameplate in TAB if you see it underneath. The plugin does not create a second TAB team.
