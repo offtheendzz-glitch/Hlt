@@ -5,6 +5,7 @@ settings:
   death-rating-loss: 15
   anti-farm-minutes: 5
   leaderboard-size: 10
+  nametag-update-ticks: 10
 
 rank-colors:
   member: "#AAAAAA"
@@ -18,38 +19,40 @@ rank-colors:
   king: "#FF304F"
   owner: "#FF0000"
 
+# Rating thresholds are configurable. A player receives the highest tier whose min-rating they meet.
 hlt-tiers:
-  rookie:
-    min-rating: 0
-    display: "&7ROOKIE"
-    color: "#AAAAAA"
-  advanced:
-    min-rating: 1200
-    display: "&bADVANCED"
-    color: "#55AAFF"
-  pro:
-    min-rating: 1500
-    display: "&aPRO"
-    color: "#55FF55"
-  expert:
-    min-rating: 1800
-    display: "&5EXPERT"
-    color: "#AA55FF"
-  master:
-    min-rating: 2100
-    display: "&6MASTER"
-    color: "#FFD700"
-  grandmaster:
-    min-rating: 2400
-    display: "&cGRANDMASTER"
-    color: "#FF304F"
+  1: { min-rating: 0, color: "#AAAAAA" }
+  2: { min-rating: 1200, color: "#55AAFF" }
+  3: { min-rating: 1500, color: "#55FF55" }
+  4: { min-rating: 1800, color: "#FFFF55" }
+  5: { min-rating: 2100, color: "#FFAA00" }
+  6: { min-rating: 2400, color: "#FF55FF" }
+  7: { min-rating: 2700, color: "#AA55FF" }
+  8: { min-rating: 3000, color: "#FF5555" }
+  9: { min-rating: 3300, color: "#FF304F" }
+  10: { min-rating: 3600, color: "#FFD700" }
+
+nametag:
+  enabled: true
+  # Uses LuckPerms prefix + the player's current name on line 1.
+  line1-fallback: "&f"
+  line2-format: "&f🗡 HLT {tier}"
+  line-spacing: 0.27
+  height: 2.35
+  see-through: true
+  shadow: true
+
+effects:
+  death-lightning:
+    enabled: true
+    # Cosmetic lightning only. Never deals damage or starts fire.
 
 customization:
   allow-player-color: true
   allow-player-icon: true
   default-color: "#FFFFFF"
-  default-icon: "⚔"
-  sword-icons: ["⚔", "🗡", "♜", "♛", "✦", "❖", "➳", "☠", "⚡", "✧", "⛨", "✪", "➤", "♦", "♞"]
+  default-icon: "🗡"
+  sword-icons: ["🗡", "⚔", "♜", "♛", "✦", "❖", "➳", "☠", "⚡", "✧", "⛨", "✪", "➤", "♦", "♞"]
   colors: ["#FFFFFF", "#FF3030", "#FF8C24", "#FFD700", "#35D05B", "#269BFF", "#A855F7", "#FF69B4", "#AAAAAA", "#35E0D0"]
 
 messages:
