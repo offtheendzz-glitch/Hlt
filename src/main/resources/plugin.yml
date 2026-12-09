@@ -1,5 +1,5 @@
 name: HLT
-version: 1.2.3
+version: 1.2.4
 main: site.hynel.hlt.HLTPlugin
 api-version: '26.3'
 softdepend: [PlaceholderAPI, LuckPerms, TAB]

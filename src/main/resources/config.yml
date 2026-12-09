@@ -20,16 +20,11 @@ rank-colors:
 
 # Rating thresholds are configurable. A player receives the highest tier whose min-rating they meet.
 hlt-tiers:
-  1: { min-rating: 0, color: "#AAAAAA" }
-  2: { min-rating: 1200, color: "#55AAFF" }
-  3: { min-rating: 1500, color: "#55FF55" }
-  4: { min-rating: 1800, color: "#FFFF55" }
-  5: { min-rating: 2100, color: "#FFAA00" }
-  6: { min-rating: 2400, color: "#FF55FF" }
-  7: { min-rating: 2700, color: "#AA55FF" }
-  8: { min-rating: 3000, color: "#FF5555" }
-  9: { min-rating: 3300, color: "#FF304F" }
-  10: { min-rating: 3600, color: "#FFD700" }
+  5: { min-rating: 0, color: "#808080" }
+  4: { min-rating: 1200, color: "#4682B4" }
+  3: { min-rating: 1500, color: "#8000FF" }
+  2: { min-rating: 1800, color: "#FFD700" }
+  1: { min-rating: 2100, color: "#FF1744" }
 
 tab:
   # Placeholder %hlt_display% (or %hlt_line%) for TAB. Put it below your money line.
@@ -52,7 +47,7 @@ customization:
   allow-player-color: true
   allow-player-icon: true
   default-color: "#FFFFFF"
-  default-icon: "🗡"
+  default-icon: "⚔"
   sword-icons: ["🗡", "⚔", "♜", "♛", "✦", "❖", "➳", "☠", "⚡", "✧", "⛨", "✪", "➤", "♦", "♞"]
   colors: ["#FFFFFF", "#FF3030", "#FF8C24", "#FFD700", "#35D05B", "#269BFF", "#A855F7", "#FF69B4", "#AAAAAA", "#35E0D0"]
 
