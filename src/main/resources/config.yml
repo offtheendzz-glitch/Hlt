@@ -28,7 +28,7 @@ hlt-tiers:
 
 tab:
   # Placeholder %hlt_display% (or %hlt_line%) for TAB. Put it below your money line.
-  hlt-format: "&f{icon} HLT {color}{tier}"
+  hlt-format: "{color}{icon} HLT {tier}"
 
 # A single HLT-only line. TAB continues to display the rank, player name, health and money.
 nametag:
@@ -42,6 +42,15 @@ effects:
   death-lightning:
     enabled: true
     # Cosmetic lightning only. Never deals damage or starts fire.
+  kill-sound:
+    enabled: true
+    # A short battle hit followed by a low, dramatic dragon cue.
+    primary: "ENTITY_PLAYER_ATTACK_STRONG"
+    primary-volume: 0.9
+    primary-pitch: 0.75
+    secondary: "ENTITY_ENDER_DRAGON_GROWL"
+    secondary-volume: 0.35
+    secondary-pitch: 1.65
 
 customization:
   allow-player-color: true
