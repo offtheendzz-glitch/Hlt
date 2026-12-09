@@ -12,6 +12,7 @@ import java.util.*;
 public final class HLTMenu {
     private final HLTPlugin plugin;
     private final Map<UUID, String> views = new HashMap<>();
+    private final Map<UUID, Inventory> openMenus = new HashMap<>();
 
     public HLTMenu(HLTPlugin plugin) { this.plugin = plugin; }
 
@@ -28,8 +29,9 @@ public final class HLTMenu {
         inv.setItem(22, item(Material.GOLD_INGOT, "&6&lTOP HLT", "&7Bảng xếp hạng rating."));
         inv.setItem(24, item(Material.ANVIL, "&d&lTÙY CHỈNH", "&7Đổi biểu tượng và màu HLT."));
         inv.setItem(49, item(Material.BARRIER, "&cĐóng"));
-        views.put(p.getUniqueId(), "main");
         p.openInventory(inv);
+        views.put(p.getUniqueId(), "main");
+        openMenus.put(p.getUniqueId(), inv);
     }
 
     public void openTop(Player p) {
@@ -43,8 +45,9 @@ public final class HLTMenu {
             slot += slot % 9 == 7 ? 3 : 1; rank++;
         }
         inv.setItem(49, item(Material.ARROW, "&cQuay lại"));
-        views.put(p.getUniqueId(), "top");
         p.openInventory(inv);
+        views.put(p.getUniqueId(), "top");
+        openMenus.put(p.getUniqueId(), inv);
     }
 
     public void openCustomize(Player p, boolean colors) {
@@ -61,17 +64,26 @@ public final class HLTMenu {
         }
         inv.setItem(45, item(Material.ARROW, "&cQuay lại"));
         if (!colors) inv.setItem(49, item(Material.PAINTING, "&bChọn màu tên HLT", "&7Nhấn để mở bảng màu."));
-        views.put(p.getUniqueId(), colors ? "colors" : "icons");
         p.openInventory(inv);
+        views.put(p.getUniqueId(), colors ? "colors" : "icons");
+        openMenus.put(p.getUniqueId(), inv);
     }
 
     public void click(InventoryClickEvent e) {
         if (!(e.getWhoClicked() instanceof Player p)) return;
         String view = views.get(p.getUniqueId());
-        if (view == null) return;
-        e.setCancelled(true);
+        if (view == null || !isViewing(p)) return;
         int slot = e.getRawSlot();
-        if (slot < 0 || slot >= e.getView().getTopInventory().getSize()) return;
+        int topSize = e.getView().getTopInventory().getSize();
+
+        // Keep the HLT menu protected, but do not block normal clicks in the player's inventory.
+        // Shift-clicks from the player inventory are blocked so items cannot be transferred into the menu.
+        if (slot < 0) return;
+        if (slot >= topSize) {
+            if (e.isShiftClick() || e.getClick() == org.bukkit.event.inventory.ClickType.DOUBLE_CLICK) e.setCancelled(true);
+            return;
+        }
+        e.setCancelled(true);
         if (view.equals("main")) {
             if (slot == 20) openStats(p);
             else if (slot == 22) openTop(p);
@@ -96,6 +108,19 @@ public final class HLTMenu {
         }
     }
 
+    public boolean isViewing(Player player) {
+        return player != null && openMenus.get(player.getUniqueId()) == player.getOpenInventory().getTopInventory();
+    }
+
+    public void onClose(org.bukkit.event.inventory.InventoryCloseEvent event) {
+        if (!(event.getPlayer() instanceof Player player)) return;
+        UUID uuid = player.getUniqueId();
+        if (openMenus.get(uuid) == event.getInventory()) {
+            openMenus.remove(uuid);
+            views.remove(uuid);
+        }
+    }
+
     private void openStats(Player p) {
         PlayerData d = plugin.data().get(p.getUniqueId());
         Inventory inv = Bukkit.createInventory(null, 54, HLTPlugin.color("&8HLT » &bPVP STATS"));
@@ -106,8 +131,9 @@ public final class HLTMenu {
             "&7K/D: &f" + String.format(Locale.US, "%.2f", d.kd()),
             "&7Streak: &e" + d.streak, "&7Best streak: &6" + d.bestStreak));
         inv.setItem(49, item(Material.ARROW, "&cQuay lại"));
-        views.put(p.getUniqueId(), "stats");
         p.openInventory(inv);
+        views.put(p.getUniqueId(), "stats");
+        openMenus.put(p.getUniqueId(), inv);
     }
 
     private void fill(Inventory inv) {

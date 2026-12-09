@@ -51,10 +51,8 @@ public final class HLTListener implements Listener {
                 killer.sendMessage(HLTPlugin.color("&eBạn đã hạ người chơi này gần đây; không nhận thêm HLT."));
             }
             plugin.data().save(kd);
-            plugin.nametags().refresh(killer);
         }
         plugin.data().save(vd);
-        plugin.nametags().refresh(victim);
     }
 }
 

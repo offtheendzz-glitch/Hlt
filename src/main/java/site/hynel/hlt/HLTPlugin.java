@@ -9,7 +9,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class HLTPlugin extends JavaPlugin {
     private HLTStorage storage;
     private HLTMenu menu;
-    private HLTNametagManager nametags;
 
     @Override
     public void onEnable() {
@@ -17,22 +16,18 @@ public final class HLTPlugin extends JavaPlugin {
         applyConfigDefaults();
         storage = new HLTStorage(this);
         menu = new HLTMenu(this);
-        nametags = new HLTNametagManager(this);
         getServer().getPluginManager().registerEvents(new HLTListener(this), this);
         getServer().getPluginManager().registerEvents(new HLTInventoryListener(this), this);
-        getServer().getPluginManager().registerEvents(nametags, this);
         getCommand("hlt").setExecutor(this::onHltCommand);
         if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new HLTPlaceholders(this).register();
             getLogger().info("PlaceholderAPI hooked.");
         }
-        nametags.start();
         getLogger().info("HLT enabled. Loaded " + storage.size() + " player records.");
     }
 
     @Override
     public void onDisable() {
-        if (nametags != null) nametags.stop();
         if (storage != null) storage.saveAll();
     }
 
@@ -43,7 +38,6 @@ public final class HLTPlugin extends JavaPlugin {
                 return true;
             }
             reloadConfig();
-            if (nametags != null) nametags.refreshAll();
             sender.sendMessage(color(getConfig().getString("messages.reload")));
             return true;
         }
@@ -87,7 +81,6 @@ public final class HLTPlugin extends JavaPlugin {
 
     public HLTStorage data() { return storage; }
     public HLTMenu menu() { return menu; }
-    public HLTNametagManager nametags() { return nametags; }
 
     public int tierLevel(int rating) {
         int selected = 1;
