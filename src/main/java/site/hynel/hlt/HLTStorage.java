@@ -27,7 +27,7 @@ public final class HLTStorage {
                 String path = "players." + id + ".";
                 PlayerData d = new PlayerData(uuid,
                     plugin.getConfig().getInt("settings.default-rating", 1000),
-                    plugin.getConfig().getString("customization.default-icon", "⚔"),
+                    plugin.getConfig().getString("customization.default-icon", "🗡"),
                     plugin.getConfig().getString("customization.default-color", "#FFFFFF"));
                 d.rating = yaml.getInt(path + "rating", d.rating);
                 d.kills = yaml.getInt(path + "kills");
@@ -46,7 +46,7 @@ public final class HLTStorage {
     public PlayerData get(UUID uuid) {
         return cache.computeIfAbsent(uuid, id -> new PlayerData(id,
             plugin.getConfig().getInt("settings.default-rating", 1000),
-            plugin.getConfig().getString("customization.default-icon", "⚔"),
+            plugin.getConfig().getString("customization.default-icon", "🗡"),
             plugin.getConfig().getString("customization.default-color", "#FFFFFF")));
     }
 

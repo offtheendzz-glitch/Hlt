@@ -19,6 +19,10 @@ public final class HLTListener implements Listener {
     public void onDeath(PlayerDeathEvent event) {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
+        if (killer != null && plugin.getConfig().getBoolean("effects.death-lightning.enabled", true)) {
+            // Visual-only lightning: no damage and no fire.
+            victim.getWorld().strikeLightningEffect(victim.getLocation());
+        }
         PlayerData vd = plugin.data().get(victim.getUniqueId());
         vd.deaths++;
         vd.streak = 0;
@@ -47,8 +51,10 @@ public final class HLTListener implements Listener {
                 killer.sendMessage(HLTPlugin.color("&eBạn đã hạ người chơi này gần đây; không nhận thêm HLT."));
             }
             plugin.data().save(kd);
+            plugin.nametags().refresh(killer);
         }
         plugin.data().save(vd);
+        plugin.nametags().refresh(victim);
     }
 }
 

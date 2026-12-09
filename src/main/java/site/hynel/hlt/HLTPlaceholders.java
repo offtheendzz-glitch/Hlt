@@ -25,7 +25,7 @@ public final class HLTPlaceholders extends PlaceholderExpansion {
             case "beststreak" -> String.valueOf(d.bestStreak);
             case "tier" -> plugin.tierName(d.rating);
             case "tier_color" -> plugin.tierColor(d.rating);
-            case "icon" -> d.icon;
+            case "icon" -> "🗡";
             case "color" -> HLTPlugin.hex(d.color);
             default -> null;
         };
