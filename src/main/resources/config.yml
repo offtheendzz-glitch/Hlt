@@ -35,6 +35,14 @@ tab:
   # Placeholder %hlt_display% (or %hlt_line%) for TAB. Put it below your money line.
   hlt-format: "&f{icon} HLT {color}{tier}"
 
+# A single HLT-only line. TAB continues to display the rank, player name, health and money.
+nametag:
+  enabled: true
+  height: 1.85
+  update-ticks: 5
+  see-through: true
+  shadow: true
+
 effects:
   death-lightning:
     enabled: true
