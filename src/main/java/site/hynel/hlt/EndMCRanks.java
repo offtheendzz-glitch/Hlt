@@ -77,18 +77,18 @@ public final class EndMCRanks extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("endmcranks.admin")) {
+        if (!sender.hasPermission("endmcgradient.admin")) {
             sender.sendMessage("§cBạn không có quyền.");
             return true;
         }
         if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
-            sender.sendMessage("§bENDMC-Ranks §7- /endmcranks reload");
+            sender.sendMessage("§bENDMC Gradient §7- /endmcgradient reload");
             sender.sendMessage("§7TAB: %endmcranks_prefix% %endmcranks_name% %endmcranks_hlt%");
             return true;
         }
         if (args[0].equalsIgnoreCase("reload")) {
             reloadConfig();
-            sender.sendMessage("§aĐã tải lại ENDMC-Ranks.");
+            sender.sendMessage("§aĐã tải lại ENDMC Gradient.");
             return true;
         }
         if (args[0].equalsIgnoreCase("preview")) {
@@ -103,7 +103,7 @@ public final class EndMCRanks extends JavaPlugin implements Listener {
                     .append(net.kyori.adventure.text.Component.text("  HLT preview")));
             return true;
         }
-        sender.sendMessage("§cLệnh không hợp lệ. Dùng /endmcranks reload");
+        sender.sendMessage("§cLệnh không hợp lệ. Dùng /endmcgradient reload");
         return true;
     }
 }

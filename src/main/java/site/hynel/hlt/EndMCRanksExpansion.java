@@ -12,7 +12,7 @@ public final class EndMCRanksExpansion extends PlaceholderExpansion {
         this.plugin = plugin;
     }
 
-    @Override public @NotNull String getIdentifier() { return "endmcranks"; }
+    @Override public @NotNull String getIdentifier() { return "endmcgradient"; }
     @Override public @NotNull String getAuthor() { return "ENDMC"; }
     @Override public @NotNull String getVersion() { return plugin.getDescription().getVersion(); }
     @Override public boolean persist() { return true; }
