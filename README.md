@@ -1,52 +1,48 @@
-# ENDMC-Ranks 1.0.0
+# ENDMC Gradient 1.0.0
 
-Plugin chỉ xử lý phần HIỂN THỊ màu sắc. LuckPerms vẫn quản lý rank, permission,
-inheritance và quyền lợi như bình thường.
+Plugin riêng để hiển thị gradient cho rank prefix và tên người chơi. LuckPerms vẫn là nguồn quản lý group, prefix/meta, permission, inheritance và quyền lợi; plugin này không cấp hoặc sửa quyền. HLT được giữ nguyên, chỉ đọc placeholder HLT qua PlaceholderAPI.
 
 ## Yêu cầu
-- Paper server có Java 25 (theo cấu hình build hiện tại)
-- LuckPerms (khuyến nghị)
-- PlaceholderAPI (để cung cấp placeholder cho TAB)
-- TAB plugin (nếu muốn hiện trong TAB list)
+- Paper 26.3 build tương thích, Java 25
+- LuckPerms (khuyến nghị/bắt buộc để lấy primary group)
+- PlaceholderAPI (để dùng placeholder trong TAB và plugin chat)
 
 ## Build
-Mở terminal tại thư mục project và chạy:
+GitHub Actions sẽ build JAR tự động khi push lên GitHub. Có thể build cục bộ bằng Gradle 9+ và JDK 25:
 
 ```bash
 gradle build
 ```
 
-JAR đầu ra: `build/libs/ENDMC-Ranks-1.0.0.jar` (tên có thể theo cấu hình Gradle).
+JAR: `build/libs/ENDMC-Gradient-1.0.0.jar`.
 
-## Cấu hình gradient
-Trong `plugins/ENDMC-Ranks/config.yml`, sửa mã HEX ở `ranks.<group>.prefix`
-và `ranks.<group>.name`. Ví dụ `#FFB3B3` là màu nhạt, `#FF0000` là màu đậm.
-MiniMessage `<gradient:#MÀU_NHẠT:#MÀU_ĐẬM>...</gradient>` sẽ tô chuyển sắc từng ký tự.
-
-## TAB
-Trong cấu hình TAB, có thể dùng:
+## Gradient
+Sửa `plugins/ENDMC-Gradient/config.yml`, tại `ranks.<group>.prefix` và `ranks.<group>.name`. Ví dụ:
 
 ```yaml
-tabprefix: "%endmcranks_prefix% "
-tagprefix: "%endmcranks_prefix% "
-customtabname: "%endmcranks_name%"
+owner:
+  prefix: "<gradient:#FFB3B3:#FF0000><bold>[OWNER]</bold></gradient>"
+  name: "<gradient:#FFD6D6:#FF4545>%player%</gradient>"
 ```
 
-Cấu trúc chính xác phụ thuộc file config TAB bạn đang dùng. Nếu TAB không parse
-chuỗi RGB/legacy trả về từ PlaceholderAPI, cần bật hỗ trợ RGB/hex trong TAB.
+Màu đầu/cuối là HEX tự chọn. Prefix và tên có gradient riêng. Group lấy từ primary group LuckPerms.
 
-## HLT
-Plugin không đọc database/API riêng của HLT. Nó lấy placeholder HLT hiện có qua
-PlaceholderAPI. Mặc định đang dùng `%hlt_tier_color%` và `%hlt_tier%` theo cấu hình
-HLT đã trao đổi trước đó. Có thể sửa `hlt.format` nếu placeholder thực tế khác.
+## TAB
+Sau khi cài PlaceholderAPI và plugin, dùng các placeholder này trong cấu hình TAB:
+
+- `%endmcgradient_prefix%`
+- `%endmcgradient_name%`
+
+Ví dụ cấu hình phần tab prefix/name theo cấu trúc TAB hiện tại của bạn. Đảm bảo TAB bật hỗ trợ RGB/hex.
 
 ## Chat
-`settings.chat-format-enabled: true` bật format chat cơ bản. Nếu server đang dùng
-EssentialsChat, VentureChat hoặc plugin chat khác, tắt mục này để tránh hai plugin
-cùng định dạng chat; sau đó dùng `%endmcranks_prefix%`, `%endmcranks_name%` và
-`%endmcranks_hlt%` trong plugin chat đó.
+Mặc định `settings.chat-format-enabled: false` để không tranh quyền định dạng với plugin chat đang cài. Trong format của plugin chat, dùng `%endmcgradient_prefix%` và `%endmcgradient_name%`. Nếu không có plugin chat khác, có thể bật `chat-format-enabled: true`.
 
-## Lưu ý tương thích
-`AsyncPlayerChatEvent` là API chat Bukkit legacy. Với server/plugin chat dùng Paper
-Adventure ChatRenderer, nên chuyển phần chat sang `io.papermc.paper.event.player.AsyncChatEvent`
-để tránh xung đột. Hãy test trên bản sao server trước khi cài vào server chính.
+## HLT
+Không sửa hay thay thế HLT. Placeholder mặc định: `%hlt_tier_color%` và `%hlt_tier%`. Plugin cung cấp thêm `%endmcgradient_hlt%` để dùng trong TAB/chat.
+
+## Lệnh
+- `/endmcgradient reload`
+- `/endmcgradient preview`
+
+Permission quản trị: `endmcgradient.admin` (mặc định OP).

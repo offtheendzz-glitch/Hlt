@@ -13,18 +13,20 @@ repositories {
 }
 
 dependencies {
-    // Adjust this to the exact Paper API build used by your server if needed.
     compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
     compileOnly 'net.luckperms:api:5.4'
     compileOnly 'me.clip:placeholderapi:2.11.6'
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    archiveBaseName = 'ENDMC-Gradient'
 }
