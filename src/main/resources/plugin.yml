@@ -1,16 +1,16 @@
-name: ENDMC-Ranks
+name: ENDMC-Gradient
 version: 1.0.0
 main: site.endmc.ranks.EndMCRanks
 api-version: '26.3'
 softdepend: [LuckPerms, PlaceholderAPI]
 authors: [ENDMC]
-description: Gradient rank display integration for LuckPerms, TAB and HLT placeholders.
+description: Gradient rank prefix and player-name renderer for LuckPerms, TAB and chat plugins.
 commands:
-  endmcranks:
-    description: ENDMC-Ranks administration
-    usage: /endmcranks <reload|preview>
-    aliases: [emr]
+  endmcgradient:
+    description: ENDMC Gradient administration
+    usage: /endmcgradient <reload|preview>
+    aliases: [emg, endmcranks, emr]
 permissions:
-  endmcranks.admin:
-    description: Allows managing ENDMC-Ranks
+  endmcgradient.admin:
+    description: Allows managing ENDMC Gradient
     default: op
