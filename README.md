@@ -1,32 +1,52 @@
-# HLT 1.2.5 – ENDMC TAB companion line
+# ENDMC-Ranks 1.0.0
 
-## What changed
-- HLT creates exactly one floating TextDisplay containing only the HLT line. It does not create a rank line or player-name line; TAB remains responsible for those.
-- The HLT line uses the player's selected icon and the automatic color of their current HLT tier. Rank colors cannot be overridden by the profile color setting.
-- Five ranks are used: HLT 5 (gray), HLT 4 (steel blue), HLT 3 (purple), HLT 2 (gold), HLT 1 (red). Higher rating advances toward HLT 1.
-- PlaceholderAPI placeholders remain available: `%hlt_display%` and `%hlt_line%` (same rendered line), plus `%hlt_rating%`, `%hlt_kills%`, `%hlt_deaths%`, `%hlt_kd%`, `%hlt_streak%`, `%hlt_beststreak%`, `%hlt_tier%`, `%hlt_tier_color%`, `%hlt_icon%`, and `%hlt_color%`.
-- Keeps the 1.2.2 inventory interaction fix and existing player data format.
-- On startup/shutdown, removes old HLT-marked TextDisplays so the previous two-line HLT nametag does not remain.
+Plugin chỉ xử lý phần HIỂN THỊ màu sắc. LuckPerms vẫn quản lý rank, permission,
+inheritance và quyền lợi như bình thường.
 
-## Display settings
-In HLT `config.yml`:
-
-```yaml
-nametag:
-  enabled: true
-  height: 1.85
-  update-ticks: 5
-  see-through: true
-  shadow: true
-```
-
-Adjust `height` if the HLT line appears too high or low relative to TAB's nametag and below-name objective. The default is a starting point; exact spacing depends on the server's TAB layout and client rendering.
-
-## PlaceholderAPI / TAB
-Install PlaceholderAPI. The plugin registers `%hlt_display%` and `%hlt_line%` when PlaceholderAPI is present. They can be used in TAB wherever TAB supports PlaceholderAPI placeholders. The HLT-only TextDisplay is enabled by default and already renders the separate HLT line; do not add the placeholder to TAB as well unless you intentionally want a duplicate HLT line. The display format is shared through `tab.hlt-format`.
+## Yêu cầu
+- Paper server có Java 25 (theo cấu hình build hiện tại)
+- LuckPerms (khuyến nghị)
+- PlaceholderAPI (để cung cấp placeholder cho TAB)
+- TAB plugin (nếu muốn hiện trong TAB list)
 
 ## Build
-Requires JDK 25 and Gradle. Run `gradle clean build`. Output: `build/libs/HLT-1.2.5.jar`.
+Mở terminal tại thư mục project và chạy:
 
+```bash
+gradle build
+```
 
-Version 1.2.5: applies the tier HEX color to the entire overhead HLT nametag (icon, label, and tier), and adds configurable dramatic kill sounds.
+JAR đầu ra: `build/libs/ENDMC-Ranks-1.0.0.jar` (tên có thể theo cấu hình Gradle).
+
+## Cấu hình gradient
+Trong `plugins/ENDMC-Ranks/config.yml`, sửa mã HEX ở `ranks.<group>.prefix`
+và `ranks.<group>.name`. Ví dụ `#FFB3B3` là màu nhạt, `#FF0000` là màu đậm.
+MiniMessage `<gradient:#MÀU_NHẠT:#MÀU_ĐẬM>...</gradient>` sẽ tô chuyển sắc từng ký tự.
+
+## TAB
+Trong cấu hình TAB, có thể dùng:
+
+```yaml
+tabprefix: "%endmcranks_prefix% "
+tagprefix: "%endmcranks_prefix% "
+customtabname: "%endmcranks_name%"
+```
+
+Cấu trúc chính xác phụ thuộc file config TAB bạn đang dùng. Nếu TAB không parse
+chuỗi RGB/legacy trả về từ PlaceholderAPI, cần bật hỗ trợ RGB/hex trong TAB.
+
+## HLT
+Plugin không đọc database/API riêng của HLT. Nó lấy placeholder HLT hiện có qua
+PlaceholderAPI. Mặc định đang dùng `%hlt_tier_color%` và `%hlt_tier%` theo cấu hình
+HLT đã trao đổi trước đó. Có thể sửa `hlt.format` nếu placeholder thực tế khác.
+
+## Chat
+`settings.chat-format-enabled: true` bật format chat cơ bản. Nếu server đang dùng
+EssentialsChat, VentureChat hoặc plugin chat khác, tắt mục này để tránh hai plugin
+cùng định dạng chat; sau đó dùng `%endmcranks_prefix%`, `%endmcranks_name%` và
+`%endmcranks_hlt%` trong plugin chat đó.
+
+## Lưu ý tương thích
+`AsyncPlayerChatEvent` là API chat Bukkit legacy. Với server/plugin chat dùng Paper
+Adventure ChatRenderer, nên chuyển phần chat sang `io.papermc.paper.event.player.AsyncChatEvent`
+để tránh xung đột. Hãy test trên bản sao server trước khi cài vào server chính.

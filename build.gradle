@@ -2,21 +2,21 @@ plugins {
     id 'java'
 }
 
-group = 'site.hynel'
-version = '1.2.5'
+group = 'site.endmc'
+version = '1.0.0'
 
 repositories {
     mavenCentral()
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
-    maven { url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
     maven { url = 'https://repo.lucko.me/' }
+    maven { url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
 }
 
 dependencies {
-    // Keep the same Paper API line as the supplied 1.1.0 project.
+    // Adjust this to the exact Paper API build used by your server if needed.
     compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
-    compileOnly 'me.clip:placeholderapi:2.11.6'
     compileOnly 'net.luckperms:api:5.4'
+    compileOnly 'me.clip:placeholderapi:2.11.6'
 }
 
 java {
@@ -27,5 +27,4 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 25
 }
