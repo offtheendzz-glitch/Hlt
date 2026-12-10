@@ -22,8 +22,8 @@ public final class EndMCRanksExpansion extends PlaceholderExpansion {
         if (player == null) return "";
         String group = plugin.getGroup(player);
         return switch (params.toLowerCase()) {
-            case "prefix" -> plugin.renderer().prefix(group);
-            case "name" -> plugin.renderer().name(group, player);
+            case "prefix", "tagprefix" -> plugin.renderer().prefix(group);
+            case "name", "tagname" -> plugin.renderer().name(group, player);
             case "group" -> group;
             case "hlt" -> plugin.renderer().hlt(player);
             default -> null;

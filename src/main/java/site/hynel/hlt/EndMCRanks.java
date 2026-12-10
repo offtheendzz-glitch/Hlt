@@ -47,8 +47,10 @@ public final class EndMCRanks extends JavaPlugin implements Listener {
     public String getGroup(Player player) {
         if (luckPerms != null) {
             try {
-                return luckPerms.getUserManager().getUser(player.getUniqueId())
-                        .getPrimaryGroup().toLowerCase();
+                var user = luckPerms.getUserManager().getUser(player.getUniqueId());
+                if (user != null && user.getPrimaryGroup() != null) {
+                    return user.getPrimaryGroup().toLowerCase();
+                }
             } catch (Exception ignored) {
                 // User data may not be loaded yet.
             }
@@ -83,7 +85,7 @@ public final class EndMCRanks extends JavaPlugin implements Listener {
         }
         if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
             sender.sendMessage("§bENDMC Gradient §7- /endmcgradient reload");
-            sender.sendMessage("§7TAB: %endmcranks_prefix% %endmcranks_name% %endmcranks_hlt%");
+            sender.sendMessage("§7LPC/TAB: %endmcgradient_prefix% %endmcgradient_name% %endmcgradient_hlt%");
             return true;
         }
         if (args[0].equalsIgnoreCase("reload")) {
