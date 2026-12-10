@@ -1,49 +1,49 @@
-# ENDMC Gradient chỉ xử lý HIỂN THỊ. LuckPerms vẫn quản lý rank, prefix gốc, permission và quyền lợi.
-# Key ranks phải trùng primary group của LuckPerms (viết thường).
-# Có thể tự sửa HEX ở mỗi gradient.
+# ENDMC Gradient 1.1.0
+# LuckPerms van quan ly group, prefix goc, permission va quyen loi.
 settings:
   default-group: default
-  # Bật true nếu không dùng plugin chat khác để định dạng chat.
-  # Nếu dùng EssentialsChat/LPC/VentureChat..., để false và chèn placeholder vào format chat của plugin đó.
+  # LPC dang xu ly chat: de false, chi dung PlaceholderAPI trong LPC.
   chat-format-enabled: false
   chat-separator: " §8: §f"
 
 ranks:
-  owner:
-    prefix: "<gradient:#FFB3B3:#FF0000><bold>[OWNER]</bold></gradient>"
-    name: "<gradient:#FFD6D6:#FF4545>%player%</gradient>"
-  legend:
-    prefix: "<gradient:#FFE7A3:#FF9B00><bold>[LEGEND]</bold></gradient>"
-    name: "<gradient:#FFF0C2:#FFB52E>%player%</gradient>"
-  hero:
-    prefix: "<gradient:#E1C2FF:#9B45FF><bold>[HERO]</bold></gradient>"
-    name: "<gradient:#F0DDFF:#B36BFF>%player%</gradient>"
-  king:
-    prefix: "<gradient:#FFB7C5:#FF304F><bold>[KING]</bold></gradient>"
-    name: "<gradient:#FFC1A6:#FF6B35>%player%</gradient>"
-  mvpplus:
-    prefix: "<gradient:#B7FFF0:#00B894><bold>[MVP+]</bold></gradient>"
-    name: "<gradient:#D4FFF7:#00B894>%player%</gradient>"
-  mvp:
-    prefix: "<gradient:#B8E7FF:#168BFF><bold>[MVP]</bold></gradient>"
-    name: "<gradient:#D8F3FF:#5AA9FF>%player%</gradient>"
-  vipplus:
-    prefix: "<gradient:#FFE2A8:#FF9F1C><bold>[VIP+]</bold></gradient>"
-    name: "<gradient:#FFF0CC:#FFB347>%player%</gradient>"
-  vip:
-    prefix: "<gradient:#B8F1FF:#168BFF><bold>[VIP]</bold></gradient>"
-    name: "<gradient:#D8F7FF:#5AA9FF>%player%</gradient>"
   default:
     prefix: "<gradient:#D7D7D7:#888888><bold>[MEMBER]</bold></gradient>"
     name: "<gradient:#FFFFFF:#BDBDBD>%player%</gradient>"
+  vip:
+    prefix: "<gradient:#B8F1FF:#168BFF><bold>[VIP]</bold></gradient>"
+    name: "<gradient:#D8F7FF:#5AA9FF>%player%</gradient>"
+  vipplus:
+    prefix: "<gradient:#FFE2A8:#FF9F1C><bold>[VIP+]</bold></gradient>"
+    name: "<gradient:#FFF0CC:#FFB347>%player%</gradient>"
+  mvp:
+    prefix: "<gradient:#B8E7FF:#168BFF><bold>[MVP]</bold></gradient>"
+    name: "<gradient:#D8F3FF:#5AA9FF>%player%</gradient>"
+  mvpplus:
+    prefix: "<gradient:#B7FFF0:#00B894><bold>[MVP+]</bold></gradient>"
+    name: "<gradient:#D4FFF7:#00B894>%player%</gradient>"
+  elite:
+    prefix: "<gradient:#F5D0FE:#A855F7><bold>[ELITE]</bold></gradient>"
+    name: "<gradient:#FCE7F3:#C084FC>%player%</gradient>"
+  hero:
+    prefix: "<gradient:#E1C2FF:#9B45FF><bold>[HERO]</bold></gradient>"
+    name: "<gradient:#F0DDFF:#B36BFF>%player%</gradient>"
+  legend:
+    prefix: "<gradient:#FFE7A3:#FF9B00><bold>[LEGEND]</bold></gradient>"
+    name: "<gradient:#FFF0C2:#FFB52E>%player%</gradient>"
+  king:
+    prefix: "<gradient:#FFB7C5:#FF304F><bold>[KING]</bold></gradient>"
+    name: "<gradient:#FFC1A6:#FF6B35>%player%</gradient>"
+  owner:
+    prefix: "<gradient:#FFB3B3:#FF0000><bold>[OWNER]</bold></gradient>"
+    name: "<gradient:#FFD6D6:#FF4545>%player%</gradient>"
 
-# HLT vẫn hoạt động độc lập; chỉ hiển thị placeholder HLT qua PlaceholderAPI.
 hlt:
   enabled: true
   format: "<dark_gray>⚔ </dark_gray>%hlt_tier_color%%hlt_tier%"
 
-# PlaceholderAPI (dùng trong TAB và plugin chat):
-# %endmcgradient_prefix%  -> prefix gradient theo LuckPerms group
-# %endmcgradient_name%    -> tên người chơi gradient
-# %endmcgradient_hlt%     -> phần HLT đang cấu hình
-# %endmcgradient_group%   -> primary group LuckPerms
+# PlaceholderAPI:
+# %endmcgradient_prefix% va %endmcgradient_tagprefix%: prefix gradient
+# %endmcgradient_name% va %endmcgradient_tagname%: ten gradient
+# %endmcgradient_group%: primary group LuckPerms
+# %endmcgradient_hlt%: HLT format tu config tren
