@@ -1,14 +1,16 @@
-name: HLT
-version: 1.2.4
-main: site.hynel.hlt.HLTPlugin
+name: ENDMC-Ranks
+version: 1.0.0
+main: site.endmc.ranks.EndMCRanks
 api-version: '26.3'
-softdepend: [PlaceholderAPI, LuckPerms, TAB]
+softdepend: [LuckPerms, PlaceholderAPI]
+authors: [ENDMC]
+description: Gradient rank display integration for LuckPerms, TAB and HLT placeholders.
 commands:
-  hlt:
-    description: Open HLT PvP profile and leaderboard
-    usage: /hlt [reload]
+  endmcranks:
+    description: ENDMC-Ranks administration
+    usage: /endmcranks <reload|preview>
+    aliases: [emr]
 permissions:
-  hlt.use:
-    default: true
-  hlt.admin:
+  endmcranks.admin:
+    description: Allows managing ENDMC-Ranks
     default: op
