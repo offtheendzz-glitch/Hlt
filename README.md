@@ -1,33 +1,32 @@
-# ENDMC Gradient 1.1.0
+# ENDMC Icon Selector
 
-Plugin hien thi prefix va ten gradient theo primary group LuckPerms. Khong thay doi rank, permission hay quyen loi LuckPerms. HLT doc placeholder nhu cu.
+## Build on GitHub
+1. Upload this project to a GitHub repository.
+2. Open **Actions** and run **Build ENDMC Icon Selector**, or push to `main`.
+3. Download the `ENDMC-IconSelector` artifact from the completed workflow.
 
-## Yeu cau
-- Paper API phu hop voi server va Java 25 (toolchain trong project).
-- LuckPerms 5.4 API.
-- PlaceholderAPI 2.11.6.
-- TAB va LPC neu muon dung placeholder tren cac giao dien do.
+## Install
+Put the JAR in the server's `plugins` folder and restart. PlaceholderAPI is optional.
+
+## Commands
+- `/icon` or `/icons` - open the item selector GUI
+- `/icon none` - clear your selection
+- `/icon set <player> <icon|none>` - admin set
+- `/icon reload` - reload command
+
+## Permissions
+- `endmcicon.use` (default true)
+- `endmcicon.admin` (default op)
 
 ## PlaceholderAPI
-- `%endmcgradient_prefix%` / `%endmcgradient_tagprefix%`: prefix gradient.
-- `%endmcgradient_name%` / `%endmcgradient_tagname%`: ten gradient.
-- `%endmcgradient_group%`: primary group LuckPerms.
-- `%endmcgradient_hlt%`: HLT format trong config.
+- `%endmcicon_icon%` - selected plain-text identifier, e.g. `MACE`
+- `%endmcicon_name%` - same identifier
+- `%endmcicon_key%` - lowercase identifier, e.g. `mace`
 
-## LPC
-De `settings.chat-format-enabled: false` vi LPC dang quan ly chat. Trong `plugins/LPC/config.yml`, giu duy nhat mot dong `chat-format`:
-
-```yaml
-chat-format: "%endmcgradient_prefix% %endmcgradient_name% %hlt_display%&8 » &f{message}"
-```
-
-Neu placeholder gradient chua hien thi, chay `/papi parse me %endmcgradient_prefix%` va `/papi parse me %endmcgradient_name%`. Khong xoa `{prefix}{name}` khoi format cu cho den khi hai placeholder tren tra ve dung ket qua.
-
-## TAB
-Co the dung `%endmcgradient_tagprefix%` cho `tagprefix` va `%endmcgradient_tagname%` cho `customtagname` neu TAB version cua ban ho tro custom nametag. Gradient tren ten phia tren dau can TAB nametag mode tuong thich; placeholder don thuan khong tu bat che do do.
-
-## Build
-GitHub Actions build voi JDK 25 va Gradle 9.2.1. JAR dau ra: `build/libs/ENDMC-Gradient-1.1.0.jar`.
-
-## Luu y
-Source package nay chua duoc compile/test tren server ENDMC. Build bang GitHub Actions truoc khi cai dat.
+## Important rendering limitation
+The GUI uses the actual vanilla Minecraft item stacks (including the vanilla MACE texture).
+A normal Paper plugin cannot embed an item's 3D/2D texture inline beside a player's name in
+TAB, ordinary LPC chat, or the nametag above a player. Those text surfaces render text
+components, not inventory item icons. Without a client resource pack/custom font, the
+placeholders can only return text identifiers such as `MACE`, not the item's picture.
+This project does not install or send a resource pack.
