@@ -1,6 +1,4 @@
-plugins {
-    id 'java'
-}
+plugins { id 'java' }
 
 group = 'site.endmc'
 version = '1.0.0'
@@ -12,15 +10,12 @@ repositories {
 }
 
 dependencies {
-    // Update this version to the exact Paper API build used by your server if needed.
-    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
     compileOnly 'me.clip:placeholderapi:2.11.6'
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -29,11 +24,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 processResources {
-    filesMatching('plugin.yml') {
-        expand(version: project.version)
-    }
+    filesMatching('plugin.yml') { expand(version: project.version) }
 }
 
-jar {
-    archiveBaseName = 'ENDMC-IconSelector'
-}
+jar { archiveBaseName = 'ENDMC-Realm' }

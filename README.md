@@ -1,32 +1,27 @@
-# ENDMC Icon Selector
+# ENDMC Realm 1.1.0
 
-## Build on GitHub
-1. Upload this project to a GitHub repository.
-2. Open **Actions** and run **Build ENDMC Icon Selector**, or push to `main`.
-3. Download the `ENDMC-IconSelector` artifact from the completed workflow.
+A fresh replacement for ENDMC Icon Selector / old HLT rank display. Java 25 target, Paper 1.21.11.
 
-## Install
-Put the JAR in the server's `plugins` folder and restart. PlaceholderAPI is optional.
+## Realm path
+Lowest to highest: LT5 → LT4 → LT3 → LT2 → LT1 → HT5 → HT4 → HT3 → HT2 → HT1. New players start at LT5. HT is gated behind LT1 when configured.
 
-## Commands
-- `/icon` or `/icons` - open the item selector GUI
-- `/icon none` - clear your selection
-- `/icon set <player> <icon|none>` - admin set
-- `/icon reload` - reload command
+## Features
+- Persistent UUID profiles: realm tier, rating points, kills, deaths, current/best streak and chosen icon.
+- PvP rating gain/loss, configurable repeat-kill protection window and streak tracking.
+- Free multi-page icon selector: `/realm icon`; `/realm` opens profile GUI.
+- Separate realm tier colours and RGB gradient output.
+- PlaceholderAPI expansion for TAB, LPC/chat formats, scoreboard and TAB-managed nametags.
+- Admin commands: `/realm promote <player>`, `/realm demote <player>`, `/realm set <player> <LT5..HT1>`, `/realm points <player> <amount>`, `/realm reset <player>`, `/realm reload`.
 
-## Permissions
-- `endmcicon.use` (default true)
-- `endmcicon.admin` (default op)
+## Placeholders
+`%endmcrealm_prefix%`, `%endmcrealm_realm%`, `%endmcrealm_raw%`, `%endmcrealm_icon%`, `%endmcrealm_color%`, `%endmcrealm_group%`, `%endmcrealm_points%`, `%endmcrealm_kills%`, `%endmcrealm_deaths%`, `%endmcrealm_streak%`, `%endmcrealm_beststreak%`, `%endmcrealm_progress%`.
 
-## PlaceholderAPI
-- `%endmcicon_icon%` - selected plain-text identifier, e.g. `MACE`
-- `%endmcicon_name%` - same identifier
-- `%endmcicon_key%` - lowercase identifier, e.g. `mace`
+Example TAB/LPC text: `%endmcrealm_prefix% &f%player_name%`. Example scoreboard line: `&#D6A6FFRP: &f%endmcrealm_points%`. TAB remains responsible for rendering the actual nametag and scoreboard; this plugin supplies placeholders. LPC remains responsible for chat layout.
 
-## Important rendering limitation
-The GUI uses the actual vanilla Minecraft item stacks (including the vanilla MACE texture).
-A normal Paper plugin cannot embed an item's 3D/2D texture inline beside a player's name in
-TAB, ordinary LPC chat, or the nametag above a player. Those text surfaces render text
-components, not inventory item icons. Without a client resource pack/custom font, the
-placeholders can only return text identifiers such as `MACE`, not the item's picture.
-This project does not install or send a resource pack.
+## Build
+Push the repository to GitHub and run the included Actions workflow. It uses Temurin Java 25 and Gradle 8.14.3. Artifact: `ENDMC-Realm-*.jar`.
+
+## Install / replacement
+Back up the old Icon Selector/HLT data first, stop the server, remove the old plugin JAR (and its data folder only if you no longer need it), then install the new JAR and restart. Keep PlaceholderAPI, TAB, LPC and LuckPerms. Do not delete their folders. Test on a staging server first.
+
+Note: Java 25/Paper 1.21.11 build is configured in CI; it must complete successfully in GitHub Actions before installing.
