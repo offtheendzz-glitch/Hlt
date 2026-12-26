@@ -1,15 +1,13 @@
-name: ENDMC-IconSelector
+name: ENDMC-Realm
 version: ${version}
-main: site.endmc.iconselector.ENDMCIconSelector
-api-version: '26.3'
+main: site.endmc.realm.ENDMCRealm
+api-version: '1.21'
 softdepend: [PlaceholderAPI, TAB, LPC]
 commands:
-  icon:
-    description: Open the ENDMC icon selector
-    usage: /icon [reload|set|none|reset]
-    aliases: [icons]
+  realm:
+    description: ENDMC Realm rank and profile system
+    usage: /realm [info|top|promote|demote|set|points|icon|reload]
+    aliases: [canhgioi]
 permissions:
-  endmcicon.use:
-    default: true
-  endmcicon.admin:
-    default: op
+  endmcrealm.use: {default: true}
+  endmcrealm.admin: {default: op}

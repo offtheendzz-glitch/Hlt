@@ -1,25 +1,24 @@
-# ENDMC Icon Selector configuration
-# Edit these values, then use /icon reload where supported.
-
-menu:
-  title: "&5🌙 ENDMC ICON SELECTOR"
-  rows: 3
-
-messages:
-  prefix: "&8[&5ENDMC&8] "
-  selected: "&aĐã chọn icon &d{icon}&a."
-  cleared: "&aĐã tắt icon."
-  no-permission: "&cBạn không có quyền dùng lệnh này."
-
-# The GUI uses vanilla Minecraft item textures.
-# These are material names, not custom resource-pack textures.
-icons:
-  sword: NETHERITE_SWORD
-  mace: MACE
-  crystal: END_CRYSTAL
-  shield: SHIELD
-  bow: BOW
-  trident: TRIDENT
-  axe: NETHERITE_AXE
-  totem: TOTEM_OF_UNDYING
-  pearl: ENDER_PEARL
+settings:
+  default-realm: LT5
+  require-lt1-for-ht: true
+  points-per-kill: 25
+  points-lost-on-death: 10
+  repeat-kill-window-seconds: 300
+  repeat-kill-points: 0
+  points-per-tier: 250
+  save-on-change: true
+visual:
+  prefix: "&#171022[&#D6A6FF&lENDMC &#E5C77B&lREALM&#171022] "
+  gui-title: "&#160D20✦ &#D6A6FFENDMC REALM &#E5C77B✦"
+  icons: ["✦", "⚔", "♛", "♕", "❖", "✧", "☾", "☽", "⚡", "❈", "◆", "◇", "۞", "⛧", "♜", "♞", "✵", "✺", "❋", "☯"]
+realms:
+  LT5: {display: "LT 5", color: "#A7A0B5", gradient-start: "#C9C3D4", gradient-end: "#777184"}
+  LT4: {display: "LT 4", color: "#B7A0D8", gradient-start: "#E3C9FF", gradient-end: "#9470C4"}
+  LT3: {display: "LT 3", color: "#C49BE8", gradient-start: "#F0D8FF", gradient-end: "#A875D6"}
+  LT2: {display: "LT 2", color: "#D4A5F2", gradient-start: "#F7DFFF", gradient-end: "#B77AE0"}
+  LT1: {display: "LT 1", color: "#E5B8FF", gradient-start: "#FFE8FF", gradient-end: "#B77BEB"}
+  HT5: {display: "HT 5", color: "#D6B66F", gradient-start: "#FFF0BC", gradient-end: "#A77A35"}
+  HT4: {display: "HT 4", color: "#E0BD78", gradient-start: "#FFF2C8", gradient-end: "#B58A43"}
+  HT3: {display: "HT 3", color: "#E8C987", gradient-start: "#FFF5D8", gradient-end: "#C49A4F"}
+  HT2: {display: "HT 2", color: "#EBD7A2", gradient-start: "#FFF8E2", gradient-end: "#C7A65D"}
+  HT1: {display: "HT 1", color: "#F5E2B0", gradient-start: "#FFFFFF", gradient-end: "#D6A64D"}
