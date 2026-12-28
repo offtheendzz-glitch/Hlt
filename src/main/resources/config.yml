@@ -1,24 +1,912 @@
 settings:
-  default-realm: LT5
-  require-lt1-for-ht: true
-  points-per-kill: 25
-  points-lost-on-death: 10
-  repeat-kill-window-seconds: 300
-  repeat-kill-points: 0
-  points-per-tier: 250
-  save-on-change: true
-visual:
-  prefix: "&#171022[&#D6A6FF&lENDMC &#E5C77B&lREALM&#171022] "
-  gui-title: "&#160D20✦ &#D6A6FFENDMC REALM &#E5C77B✦"
-  icons: ["✦", "⚔", "♛", "♕", "❖", "✧", "☾", "☽", "⚡", "❈", "◆", "◇", "۞", "⛧", "♜", "♞", "✵", "✺", "❋", "☯"]
-realms:
-  LT5: {display: "LT 5", color: "#A7A0B5", gradient-start: "#C9C3D4", gradient-end: "#777184"}
-  LT4: {display: "LT 4", color: "#B7A0D8", gradient-start: "#E3C9FF", gradient-end: "#9470C4"}
-  LT3: {display: "LT 3", color: "#C49BE8", gradient-start: "#F0D8FF", gradient-end: "#A875D6"}
-  LT2: {display: "LT 2", color: "#D4A5F2", gradient-start: "#F7DFFF", gradient-end: "#B77AE0"}
-  LT1: {display: "LT 1", color: "#E5B8FF", gradient-start: "#FFE8FF", gradient-end: "#B77BEB"}
-  HT5: {display: "HT 5", color: "#D6B66F", gradient-start: "#FFF0BC", gradient-end: "#A77A35"}
-  HT4: {display: "HT 4", color: "#E0BD78", gradient-start: "#FFF2C8", gradient-end: "#B58A43"}
-  HT3: {display: "HT 3", color: "#E8C987", gradient-start: "#FFF5D8", gradient-end: "#C49A4F"}
-  HT2: {display: "HT 2", color: "#EBD7A2", gradient-start: "#FFF8E2", gradient-end: "#C7A65D"}
-  HT1: {display: "HT 1", color: "#F5E2B0", gradient-start: "#FFFFFF", gradient-end: "#D6A64D"}
+  prefix: '<gradient:#8B5CF6:#EC4899>ENDMC COSMETICS</gradient> <dark_gray>»</dark_gray> '
+  menu-title: '<gradient:#171022:#633B83>✦ ENDMC KILL COSMETICS ✦</gradient>'
+  page-size: 45
+  max-active-effects: 6
+  max-particles-per-tick: 28
+  effect-duration-ticks: 24
+  token-plugin-name: 'ENDMC-Token-Premium'
+  require-token-plugin: true
+  default-effect: snowburst
+  allow-preview: true
+effects:
+  snowburst:
+    name: 'Snowburst'
+    description: 'Snowball scatter'
+    icon: SNOWBALL
+    particle: ITEM
+    animation: snowburst
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 5
+    enabled: true
+  starfall:
+    name: 'Starfall'
+    description: 'Falling stars'
+    icon: NETHER_STAR
+    particle: END_ROD
+    animation: starfall
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 10
+    enabled: true
+  soul:
+    name: 'Soul Spiral'
+    description: 'Soul vortex'
+    icon: SOUL_LANTERN
+    particle: SOUL
+    animation: spiral
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 15
+    enabled: true
+  blossom:
+    name: 'Cherry Bloom'
+    description: 'Cherry petal bloom'
+    icon: PINK_PETALS
+    particle: CHERRY_LEAVES
+    animation: bloom
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 20
+    enabled: true
+  lightning:
+    name: 'Thunder Mark'
+    description: 'Electric strikes'
+    icon: LIGHTNING_ROD
+    particle: ELECTRIC_SPARK
+    animation: thunder
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 25
+    enabled: true
+  emerald:
+    name: 'Emerald Pulse'
+    description: 'Emerald ring'
+    icon: EMERALD
+    particle: HAPPY_VILLAGER
+    animation: ring
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 30
+    enabled: true
+  flame:
+    name: 'Inferno'
+    description: 'Flame spiral'
+    icon: FIRE_CHARGE
+    particle: FLAME
+    animation: spiral
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 35
+    enabled: true
+  portal:
+    name: 'Void Rift'
+    description: 'Portal vortex'
+    icon: ENDER_EYE
+    particle: PORTAL
+    animation: vortex
+    sound: ENTITY_BLAZE_SHOOT
+    price: 40
+    enabled: true
+  heart:
+    name: 'Heartburst'
+    description: 'Heart burst'
+    icon: POPPY
+    particle: HEART
+    animation: burst
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 45
+    enabled: true
+  cloud:
+    name: 'Cloud Nine'
+    description: 'Cloud burst'
+    icon: WHITE_WOOL
+    particle: CLOUD
+    animation: burst
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 50
+    enabled: true
+  amethyst:
+    name: 'Amethyst Shards'
+    description: 'Arcane shards'
+    icon: AMETHYST_SHARD
+    particle: WITCH
+    animation: shards
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 55
+    enabled: true
+  sonic:
+    name: 'Sonic Wave'
+    description: 'Sonic ring'
+    icon: SCULK_SENSOR
+    particle: SONIC_BOOM
+    animation: wave
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 60
+    enabled: true
+  effect_013:
+    name: 'Celestial Burst 13'
+    description: 'A cascading orbital pattern'
+    icon: FIREWORK_ROCKET
+    particle: DAMAGE_INDICATOR
+    animation: orbit
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 65
+    enabled: true
+  effect_014:
+    name: 'Phantom Vortex 14'
+    description: 'A spectral magical eruption'
+    icon: ENDER_PEARL
+    particle: ITEM_SLIME
+    animation: spiral
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 70
+    enabled: true
+  effect_015:
+    name: 'Arcane Pulse 15'
+    description: 'A shimmering lightwave animation'
+    icon: ECHO_SHARD
+    particle: SOUL
+    animation: helix
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 75
+    enabled: true
+  effect_016:
+    name: 'Royal Shower 16'
+    description: 'A radiant particle finale'
+    icon: GOLD_NUGGET
+    particle: CLOUD
+    animation: fountain
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 80
+    enabled: true
+  effect_017:
+    name: 'Eternal Crown 17'
+    description: 'A swirling energy burst'
+    icon: NETHER_STAR
+    particle: TOTEM_OF_UNDYING
+    animation: ring
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 85
+    enabled: true
+  effect_018:
+    name: 'Lunar Rift 18'
+    description: 'A cascading orbital pattern'
+    icon: AMETHYST_SHARD
+    particle: NAUTILUS
+    animation: column
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 90
+    enabled: true
+  effect_019:
+    name: 'Solar Dance 19'
+    description: 'A spectral magical eruption'
+    icon: PRISMARINE_CRYSTALS
+    particle: LARGE_SMOKE
+    animation: star
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 95
+    enabled: true
+  effect_020:
+    name: 'Crimson Echo 20'
+    description: 'A shimmering lightwave animation'
+    icon: GLOWSTONE_DUST
+    particle: ANGRY_VILLAGER
+    animation: cross
+    sound: ENTITY_BLAZE_SHOOT
+    price: 100
+    enabled: true
+  effect_021:
+    name: 'Astral Nova 21'
+    description: 'A radiant particle finale'
+    icon: FIREWORK_ROCKET
+    particle: SPIT
+    animation: burst
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 105
+    enabled: true
+  effect_022:
+    name: 'Mystic Bloom 22'
+    description: 'A swirling energy burst'
+    icon: ENDER_PEARL
+    particle: END_ROD
+    animation: wave
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 110
+    enabled: true
+  effect_023:
+    name: 'Celestial Burst 23'
+    description: 'A cascading orbital pattern'
+    icon: ECHO_SHARD
+    particle: HEART
+    animation: orbit
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 115
+    enabled: true
+  effect_024:
+    name: 'Phantom Vortex 24'
+    description: 'A spectral magical eruption'
+    icon: GOLD_NUGGET
+    particle: FIREWORK
+    animation: spiral
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 120
+    enabled: true
+  effect_025:
+    name: 'Arcane Pulse 25'
+    description: 'A shimmering lightwave animation'
+    icon: NETHER_STAR
+    particle: SCRAPE
+    animation: helix
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 125
+    enabled: true
+  effect_026:
+    name: 'Royal Shower 26'
+    description: 'A radiant particle finale'
+    icon: AMETHYST_SHARD
+    particle: SMOKE
+    animation: fountain
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 130
+    enabled: true
+  effect_027:
+    name: 'Eternal Crown 27'
+    description: 'A swirling energy burst'
+    icon: PRISMARINE_CRYSTALS
+    particle: VILLAGER_HAPPY
+    animation: ring
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 135
+    enabled: true
+  effect_028:
+    name: 'Lunar Rift 28'
+    description: 'A cascading orbital pattern'
+    icon: GLOWSTONE_DUST
+    particle: SNOWFLAKE
+    animation: column
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 140
+    enabled: true
+  effect_029:
+    name: 'Solar Dance 29'
+    description: 'A spectral magical eruption'
+    icon: FIREWORK_ROCKET
+    particle: DRIPPING_LAVA
+    animation: star
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 145
+    enabled: true
+  effect_030:
+    name: 'Crimson Echo 30'
+    description: 'A shimmering lightwave animation'
+    icon: ENDER_PEARL
+    particle: PORTAL
+    animation: cross
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 150
+    enabled: true
+  effect_031:
+    name: 'Astral Nova 31'
+    description: 'A radiant particle finale'
+    icon: ECHO_SHARD
+    particle: ENCHANT
+    animation: burst
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 155
+    enabled: true
+  effect_032:
+    name: 'Mystic Bloom 32'
+    description: 'A swirling energy burst'
+    icon: GOLD_NUGGET
+    particle: GLOW
+    animation: wave
+    sound: ENTITY_BLAZE_SHOOT
+    price: 160
+    enabled: true
+  effect_033:
+    name: 'Celestial Burst 33'
+    description: 'A cascading orbital pattern'
+    icon: NETHER_STAR
+    particle: LAVA
+    animation: orbit
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 165
+    enabled: true
+  effect_034:
+    name: 'Phantom Vortex 34'
+    description: 'A spectral magical eruption'
+    icon: AMETHYST_SHARD
+    particle: COMPOSTER
+    animation: spiral
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 170
+    enabled: true
+  effect_035:
+    name: 'Arcane Pulse 35'
+    description: 'A shimmering lightwave animation'
+    icon: PRISMARINE_CRYSTALS
+    particle: FALLING_DUST
+    animation: helix
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 175
+    enabled: true
+  effect_036:
+    name: 'Royal Shower 36'
+    description: 'A radiant particle finale'
+    icon: GLOWSTONE_DUST
+    particle: DRIPPING_WATER
+    animation: fountain
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 180
+    enabled: true
+  effect_037:
+    name: 'Eternal Crown 37'
+    description: 'A swirling energy burst'
+    icon: FIREWORK_ROCKET
+    particle: FLAME
+    animation: ring
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 185
+    enabled: true
+  effect_038:
+    name: 'Lunar Rift 38'
+    description: 'A cascading orbital pattern'
+    icon: ENDER_PEARL
+    particle: CRIT_MAGIC
+    animation: column
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 190
+    enabled: true
+  effect_039:
+    name: 'Solar Dance 39'
+    description: 'A spectral magical eruption'
+    icon: ECHO_SHARD
+    particle: WAX_OFF
+    animation: star
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 195
+    enabled: true
+  effect_040:
+    name: 'Crimson Echo 40'
+    description: 'A shimmering lightwave animation'
+    icon: GOLD_NUGGET
+    particle: WATER_WAKE
+    animation: cross
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 200
+    enabled: true
+  effect_041:
+    name: 'Astral Nova 41'
+    description: 'A radiant particle finale'
+    icon: NETHER_STAR
+    particle: NOTE
+    animation: burst
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 205
+    enabled: true
+  effect_042:
+    name: 'Mystic Bloom 42'
+    description: 'A swirling energy burst'
+    icon: AMETHYST_SHARD
+    particle: FLASH
+    animation: wave
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 210
+    enabled: true
+  effect_043:
+    name: 'Celestial Burst 43'
+    description: 'A cascading orbital pattern'
+    icon: PRISMARINE_CRYSTALS
+    particle: CAMPFIRE_SIGNAL_SMOKE
+    animation: orbit
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 215
+    enabled: true
+  effect_044:
+    name: 'Phantom Vortex 44'
+    description: 'A spectral magical eruption'
+    icon: GLOWSTONE_DUST
+    particle: HAPPY_VILLAGER
+    animation: spiral
+    sound: ENTITY_BLAZE_SHOOT
+    price: 220
+    enabled: true
+  effect_045:
+    name: 'Arcane Pulse 45'
+    description: 'A shimmering lightwave animation'
+    icon: FIREWORK_ROCKET
+    particle: CRIT
+    animation: helix
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 225
+    enabled: true
+  effect_046:
+    name: 'Royal Shower 46'
+    description: 'A radiant particle finale'
+    icon: ENDER_PEARL
+    particle: WAX_ON
+    animation: fountain
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 230
+    enabled: true
+  effect_047:
+    name: 'Eternal Crown 47'
+    description: 'A swirling energy burst'
+    icon: ECHO_SHARD
+    particle: SPLASH
+    animation: ring
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 235
+    enabled: true
+  effect_048:
+    name: 'Lunar Rift 48'
+    description: 'A cascading orbital pattern'
+    icon: GOLD_NUGGET
+    particle: GLOW_SQUID_INK
+    animation: column
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 240
+    enabled: true
+  effect_049:
+    name: 'Solar Dance 49'
+    description: 'A spectral magical eruption'
+    icon: NETHER_STAR
+    particle: EXPLOSION
+    animation: star
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 245
+    enabled: true
+  effect_050:
+    name: 'Crimson Echo 50'
+    description: 'A shimmering lightwave animation'
+    icon: AMETHYST_SHARD
+    particle: CAMPFIRE_COSY_SMOKE
+    animation: cross
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 250
+    enabled: true
+  effect_051:
+    name: 'Astral Nova 51'
+    description: 'A radiant particle finale'
+    icon: PRISMARINE_CRYSTALS
+    particle: ELECTRIC_SPARK
+    animation: burst
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 255
+    enabled: true
+  effect_052:
+    name: 'Mystic Bloom 52'
+    description: 'A swirling energy burst'
+    icon: GLOWSTONE_DUST
+    particle: SONIC_BOOM
+    animation: wave
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 260
+    enabled: true
+  effect_053:
+    name: 'Celestial Burst 53'
+    description: 'A cascading orbital pattern'
+    icon: FIREWORK_ROCKET
+    particle: ASH
+    animation: orbit
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 265
+    enabled: true
+  effect_054:
+    name: 'Phantom Vortex 54'
+    description: 'A spectral magical eruption'
+    icon: ENDER_PEARL
+    particle: BUBBLE_POP
+    animation: spiral
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 270
+    enabled: true
+  effect_055:
+    name: 'Arcane Pulse 55'
+    description: 'A shimmering lightwave animation'
+    icon: ECHO_SHARD
+    particle: SQUID_INK
+    animation: helix
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 275
+    enabled: true
+  effect_056:
+    name: 'Royal Shower 56'
+    description: 'A radiant particle finale'
+    icon: GOLD_NUGGET
+    particle: POOF
+    animation: fountain
+    sound: ENTITY_BLAZE_SHOOT
+    price: 280
+    enabled: true
+  effect_057:
+    name: 'Eternal Crown 57'
+    description: 'A swirling energy burst'
+    icon: NETHER_STAR
+    particle: ITEM_SNOWBALL
+    animation: ring
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 285
+    enabled: true
+  effect_058:
+    name: 'Lunar Rift 58'
+    description: 'A cascading orbital pattern'
+    icon: AMETHYST_SHARD
+    particle: CHERRY_LEAVES
+    animation: column
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 290
+    enabled: true
+  effect_059:
+    name: 'Solar Dance 59'
+    description: 'A spectral magical eruption'
+    icon: PRISMARINE_CRYSTALS
+    particle: WITCH
+    animation: star
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 295
+    enabled: true
+  effect_060:
+    name: 'Crimson Echo 60'
+    description: 'A shimmering lightwave animation'
+    icon: GLOWSTONE_DUST
+    particle: DRAGON_BREATH
+    animation: cross
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 300
+    enabled: true
+  effect_061:
+    name: 'Astral Nova 61'
+    description: 'A radiant particle finale'
+    icon: FIREWORK_ROCKET
+    particle: BUBBLE
+    animation: burst
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 305
+    enabled: true
+  effect_062:
+    name: 'Mystic Bloom 62'
+    description: 'A swirling energy burst'
+    icon: ENDER_PEARL
+    particle: WHITE_SMOKE
+    animation: wave
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 310
+    enabled: true
+  effect_063:
+    name: 'Celestial Burst 63'
+    description: 'A cascading orbital pattern'
+    icon: ECHO_SHARD
+    particle: DAMAGE_INDICATOR
+    animation: orbit
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 315
+    enabled: true
+  effect_064:
+    name: 'Phantom Vortex 64'
+    description: 'A spectral magical eruption'
+    icon: GOLD_NUGGET
+    particle: ITEM_SLIME
+    animation: spiral
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 320
+    enabled: true
+  effect_065:
+    name: 'Arcane Pulse 65'
+    description: 'A shimmering lightwave animation'
+    icon: NETHER_STAR
+    particle: SOUL
+    animation: helix
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 325
+    enabled: true
+  effect_066:
+    name: 'Royal Shower 66'
+    description: 'A radiant particle finale'
+    icon: AMETHYST_SHARD
+    particle: CLOUD
+    animation: fountain
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 330
+    enabled: true
+  effect_067:
+    name: 'Eternal Crown 67'
+    description: 'A swirling energy burst'
+    icon: PRISMARINE_CRYSTALS
+    particle: TOTEM_OF_UNDYING
+    animation: ring
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 335
+    enabled: true
+  effect_068:
+    name: 'Lunar Rift 68'
+    description: 'A cascading orbital pattern'
+    icon: GLOWSTONE_DUST
+    particle: NAUTILUS
+    animation: column
+    sound: ENTITY_BLAZE_SHOOT
+    price: 340
+    enabled: true
+  effect_069:
+    name: 'Solar Dance 69'
+    description: 'A spectral magical eruption'
+    icon: FIREWORK_ROCKET
+    particle: LARGE_SMOKE
+    animation: star
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 345
+    enabled: true
+  effect_070:
+    name: 'Crimson Echo 70'
+    description: 'A shimmering lightwave animation'
+    icon: ENDER_PEARL
+    particle: ANGRY_VILLAGER
+    animation: cross
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 350
+    enabled: true
+  effect_071:
+    name: 'Astral Nova 71'
+    description: 'A radiant particle finale'
+    icon: ECHO_SHARD
+    particle: SPIT
+    animation: burst
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 355
+    enabled: true
+  effect_072:
+    name: 'Mystic Bloom 72'
+    description: 'A swirling energy burst'
+    icon: GOLD_NUGGET
+    particle: END_ROD
+    animation: wave
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 360
+    enabled: true
+  effect_073:
+    name: 'Celestial Burst 73'
+    description: 'A cascading orbital pattern'
+    icon: NETHER_STAR
+    particle: HEART
+    animation: orbit
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 365
+    enabled: true
+  effect_074:
+    name: 'Phantom Vortex 74'
+    description: 'A spectral magical eruption'
+    icon: AMETHYST_SHARD
+    particle: FIREWORK
+    animation: spiral
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 370
+    enabled: true
+  effect_075:
+    name: 'Arcane Pulse 75'
+    description: 'A shimmering lightwave animation'
+    icon: PRISMARINE_CRYSTALS
+    particle: SCRAPE
+    animation: helix
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 375
+    enabled: true
+  effect_076:
+    name: 'Royal Shower 76'
+    description: 'A radiant particle finale'
+    icon: GLOWSTONE_DUST
+    particle: SMOKE
+    animation: fountain
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 380
+    enabled: true
+  effect_077:
+    name: 'Eternal Crown 77'
+    description: 'A swirling energy burst'
+    icon: FIREWORK_ROCKET
+    particle: VILLAGER_HAPPY
+    animation: ring
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 385
+    enabled: true
+  effect_078:
+    name: 'Lunar Rift 78'
+    description: 'A cascading orbital pattern'
+    icon: ENDER_PEARL
+    particle: SNOWFLAKE
+    animation: column
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 390
+    enabled: true
+  effect_079:
+    name: 'Solar Dance 79'
+    description: 'A spectral magical eruption'
+    icon: ECHO_SHARD
+    particle: DRIPPING_LAVA
+    animation: star
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 395
+    enabled: true
+  effect_080:
+    name: 'Crimson Echo 80'
+    description: 'A shimmering lightwave animation'
+    icon: GOLD_NUGGET
+    particle: PORTAL
+    animation: cross
+    sound: ENTITY_BLAZE_SHOOT
+    price: 400
+    enabled: true
+  effect_081:
+    name: 'Astral Nova 81'
+    description: 'A radiant particle finale'
+    icon: NETHER_STAR
+    particle: ENCHANT
+    animation: burst
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 405
+    enabled: true
+  effect_082:
+    name: 'Mystic Bloom 82'
+    description: 'A swirling energy burst'
+    icon: AMETHYST_SHARD
+    particle: GLOW
+    animation: wave
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 410
+    enabled: true
+  effect_083:
+    name: 'Celestial Burst 83'
+    description: 'A cascading orbital pattern'
+    icon: PRISMARINE_CRYSTALS
+    particle: LAVA
+    animation: orbit
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 415
+    enabled: true
+  effect_084:
+    name: 'Phantom Vortex 84'
+    description: 'A spectral magical eruption'
+    icon: GLOWSTONE_DUST
+    particle: COMPOSTER
+    animation: spiral
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 420
+    enabled: true
+  effect_085:
+    name: 'Arcane Pulse 85'
+    description: 'A shimmering lightwave animation'
+    icon: FIREWORK_ROCKET
+    particle: FALLING_DUST
+    animation: helix
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 425
+    enabled: true
+  effect_086:
+    name: 'Royal Shower 86'
+    description: 'A radiant particle finale'
+    icon: ENDER_PEARL
+    particle: DRIPPING_WATER
+    animation: fountain
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 430
+    enabled: true
+  effect_087:
+    name: 'Eternal Crown 87'
+    description: 'A swirling energy burst'
+    icon: ECHO_SHARD
+    particle: FLAME
+    animation: ring
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 435
+    enabled: true
+  effect_088:
+    name: 'Lunar Rift 88'
+    description: 'A cascading orbital pattern'
+    icon: GOLD_NUGGET
+    particle: CRIT_MAGIC
+    animation: column
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 440
+    enabled: true
+  effect_089:
+    name: 'Solar Dance 89'
+    description: 'A spectral magical eruption'
+    icon: NETHER_STAR
+    particle: WAX_OFF
+    animation: star
+    sound: BLOCK_BEACON_POWER_SELECT
+    price: 445
+    enabled: true
+  effect_090:
+    name: 'Crimson Echo 90'
+    description: 'A shimmering lightwave animation'
+    icon: AMETHYST_SHARD
+    particle: WATER_WAKE
+    animation: cross
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    price: 450
+    enabled: true
+  effect_091:
+    name: 'Astral Nova 91'
+    description: 'A radiant particle finale'
+    icon: PRISMARINE_CRYSTALS
+    particle: NOTE
+    animation: burst
+    sound: ENTITY_FIREWORK_ROCKET_BLAST
+    price: 455
+    enabled: true
+  effect_092:
+    name: 'Mystic Bloom 92'
+    description: 'A swirling energy burst'
+    icon: GLOWSTONE_DUST
+    particle: FLASH
+    animation: wave
+    sound: ENTITY_BLAZE_SHOOT
+    price: 460
+    enabled: true
+  effect_093:
+    name: 'Celestial Burst 93'
+    description: 'A cascading orbital pattern'
+    icon: FIREWORK_ROCKET
+    particle: CAMPFIRE_SIGNAL_SMOKE
+    animation: orbit
+    sound: ENTITY_ENDERMAN_TELEPORT
+    price: 465
+    enabled: true
+  effect_094:
+    name: 'Phantom Vortex 94'
+    description: 'A spectral magical eruption'
+    icon: ENDER_PEARL
+    particle: HAPPY_VILLAGER
+    animation: spiral
+    sound: ENTITY_WARDEN_SONIC_BOOM
+    price: 470
+    enabled: true
+  effect_095:
+    name: 'Arcane Pulse 95'
+    description: 'A shimmering lightwave animation'
+    icon: ECHO_SHARD
+    particle: CRIT
+    animation: helix
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    price: 475
+    enabled: true
+  effect_096:
+    name: 'Royal Shower 96'
+    description: 'A radiant particle finale'
+    icon: GOLD_NUGGET
+    particle: WAX_ON
+    animation: fountain
+    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
+    price: 480
+    enabled: true
+  effect_097:
+    name: 'Eternal Crown 97'
+    description: 'A swirling energy burst'
+    icon: NETHER_STAR
+    particle: SPLASH
+    animation: ring
+    sound: ENTITY_PLAYER_LEVELUP
+    price: 485
+    enabled: true
+  effect_098:
+    name: 'Lunar Rift 98'
+    description: 'A cascading orbital pattern'
+    icon: AMETHYST_SHARD
+    particle: GLOW_SQUID_INK
+    animation: column
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    price: 490
+    enabled: true
+  effect_099:
+    name: 'Solar Dance 99'
+    description: 'A spectral magical eruption'
+    icon: PRISMARINE_CRYSTALS
+    particle: EXPLOSION
+    animation: star
+    sound: BLOCK_CHERRY_WOOD_HIT
+    price: 495
+    enabled: true
+  effect_100:
+    name: 'Crimson Echo 100'
+    description: 'A shimmering lightwave animation'
+    icon: GLOWSTONE_DUST
+    particle: CAMPFIRE_COSY_SMOKE
+    animation: cross
+    sound: BLOCK_NOTE_BLOCK_PLING
+    price: 500
+    enabled: true

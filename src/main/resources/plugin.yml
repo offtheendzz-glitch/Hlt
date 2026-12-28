@@ -1,13 +1,17 @@
-name: ENDMC-Realm
-version: ${version}
-main: site.endmc.realm.ENDMCRealm
-api-version: '1.21'
-softdepend: [PlaceholderAPI, TAB, LPC]
+name: ENDMC-KillCosmetics
+version: 1.0.0
+main: site.endmc.cosmetics.KillCosmeticsPlugin
+api-version: '26.3'
+author: ENDMC
+description: 100 Token-purchasable kill cosmetics for ENDMC.
+softdepend: [ENDMC-Token-Premium]
 commands:
-  realm:
-    description: ENDMC Realm rank and profile system
-    usage: /realm [info|top|promote|demote|set|points|icon|reload]
-    aliases: [canhgioi]
+  cos:
+    description: Open ENDMC Kill Cosmetics
+    usage: /cos [page|toggle|reload]
+    aliases: [cosmetics]
 permissions:
-  endmcrealm.use: {default: true}
-  endmcrealm.admin: {default: op}
+  endmccosmetics.use:
+    default: true
+  endmccosmetics.admin:
+    default: op
