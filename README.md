@@ -1,27 +1,27 @@
-# ENDMC Realm 1.1.0
+# ENDMC Kill Cosmetics
 
-A fresh replacement for ENDMC Icon Selector / old HLT rank display. Java 25 target, Paper 1.21.11.
+- Paper API target: 26.3
+- Java: 25
+- 100 configurable kill cosmetics.
+- `/cos` and `/cosmetics`; `/cos toggle`; `/cos reload`.
+- All ranks can purchase. No rank permissions are used for ownership or shop access.
+- Purchases use the existing `ENDMC-Token-Premium` plugin API (`getTokenBalance` / `setTokenBalance`).
+- Snowburst is free and uses snowball item particles only; it does not spawn projectile entities, damage players, drop items, or modify blocks.
+- Effects are scheduled only while active, with global concurrent-effect and per-tick particle caps.
+- Player ownership and equipped effect are saved in `plugins/ENDMC-KillCosmetics/players.yml`.
 
-## Realm path
-Lowest to highest: LT5 → LT4 → LT3 → LT2 → LT1 → HT5 → HT4 → HT3 → HT2 → HT1. New players start at LT5. HT is gated behind LT1 when configured.
+## Install
+1. Build with GitHub Actions (Java 25) or `gradle clean build`.
+2. Install the existing `ENDMC-Token-Premium` plugin.
+3. Put `ENDMC-KillCosmetics-1.0.0.jar` into `plugins/`.
+4. Restart Paper 26.3.
+5. Configure names, prices, particles, sounds and animation types in `plugins/ENDMC-KillCosmetics/config.yml`.
 
-## Features
-- Persistent UUID profiles: realm tier, rating points, kills, deaths, current/best streak and chosen icon.
-- PvP rating gain/loss, configurable repeat-kill protection window and streak tracking.
-- Free multi-page icon selector: `/realm icon`; `/realm` opens profile GUI.
-- Separate realm tier colours and RGB gradient output.
-- PlaceholderAPI expansion for TAB, LPC/chat formats, scoreboard and TAB-managed nametags.
-- Admin commands: `/realm promote <player>`, `/realm demote <player>`, `/realm set <player> <LT5..HT1>`, `/realm points <player> <amount>`, `/realm reset <player>`, `/realm reload`.
+The Token plugin must be enabled and expose the public API found in the supplied HynelToken source. If it is missing, purchases fail safely and do not mark an effect as owned.
 
-## Placeholders
-`%endmcrealm_prefix%`, `%endmcrealm_realm%`, `%endmcrealm_raw%`, `%endmcrealm_icon%`, `%endmcrealm_color%`, `%endmcrealm_group%`, `%endmcrealm_points%`, `%endmcrealm_kills%`, `%endmcrealm_deaths%`, `%endmcrealm_streak%`, `%endmcrealm_beststreak%`, `%endmcrealm_progress%`.
-
-Example TAB/LPC text: `%endmcrealm_prefix% &f%player_name%`. Example scoreboard line: `&#D6A6FFRP: &f%endmcrealm_points%`. TAB remains responsible for rendering the actual nametag and scoreboard; this plugin supplies placeholders. LPC remains responsible for chat layout.
-
-## Build
-Push the repository to GitHub and run the included Actions workflow. It uses Temurin Java 25 and Gradle 8.14.3. Artifact: `ENDMC-Realm-*.jar`.
-
-## Install / replacement
-Back up the old Icon Selector/HLT data first, stop the server, remove the old plugin JAR (and its data folder only if you no longer need it), then install the new JAR and restart. Keep PlaceholderAPI, TAB, LPC and LuckPerms. Do not delete their folders. Test on a staging server first.
-
-Note: Java 25/Paper 1.21.11 build is configured in CI; it must complete successfully in GitHub Actions before installing.
+## Shop
+- Left-click an unowned effect to buy it.
+- Left-click an owned effect to equip it.
+- Right-click an effect to preview it.
+- Snowburst is free; other prices are configurable in `config.yml`.
+- All 100 effects are visible through pages.
