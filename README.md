@@ -1,27 +1,25 @@
-# ENDMC Kill Cosmetics
+# ENDMC Kill Cosmetics 1.0.0
 
-- Paper API target: 26.3
-- Java: 25
-- 100 configurable kill cosmetics.
-- `/cos` and `/cosmetics`; `/cos toggle`; `/cos reload`.
-- All ranks can purchase. No rank permissions are used for ownership or shop access.
-- Purchases use the existing `ENDMC-Token-Premium` plugin API (`getTokenBalance` / `setTokenBalance`).
-- Snowburst is free and uses snowball item particles only; it does not spawn projectile entities, damage players, drop items, or modify blocks.
-- Effects are scheduled only while active, with global concurrent-effect and per-tick particle caps.
-- Player ownership and equipped effect are saved in `plugins/ENDMC-KillCosmetics/players.yml`.
+Paper 26.3 / Java 25. No resource pack required. All cosmetics use vanilla particles, sounds and GUI items.
+
+## Features
+- `/cos` and `/cosmetics` open the shop.
+- 100 configurable vanilla-only finishers in `effects.yml`.
+- GUI details, preview, purchase, equip and unequip.
+- Token bridge uses reflection against the ENDMC Token API methods `getTokenBalance(OfflinePlayer)` and `setTokenBalance(OfflinePlayer, double)`.
+- Player ownership, equipped effect and toggle are saved in `plugins/ENDMC-KillCosmetics/players.yml`.
+- `/cos toggle`, `/cos unequip`, `/cos reload` (admin permission).
+- Snowball Scatter is visual-only snowball item particles; no TNT, damage or block changes.
+- Per-effect particle budget and concurrent effect cap.
+
+## Build
+Requires JDK 25 and Gradle 8.14+ (Gradle can be installed locally or use the included GitHub Actions workflow). Run `gradle build`; output is `build/libs/ENDMC-KillCosmetics-1.0.0.jar`.
 
 ## Install
-1. Build with GitHub Actions (Java 25) or `gradle clean build`.
-2. Install the existing `ENDMC-Token-Premium` plugin.
-3. Put `ENDMC-KillCosmetics-1.0.0.jar` into `plugins/`.
-4. Restart Paper 26.3.
-5. Configure names, prices, particles, sounds and animation types in `plugins/ENDMC-KillCosmetics/config.yml`.
+1. Ensure ENDMC-Token-Premium is installed and enabled.
+2. Put the built JAR in `plugins/`.
+3. Restart Paper 26.3.
+4. Run `/cos` in game.
 
-The Token plugin must be enabled and expose the public API found in the supplied HynelToken source. If it is missing, purchases fail safely and do not mark an effect as owned.
-
-## Shop
-- Left-click an unowned effect to buy it.
-- Left-click an owned effect to equip it.
-- Right-click an effect to preview it.
-- Snowburst is free; other prices are configurable in `config.yml`.
-- All 100 effects are visible through pages.
+## Token compatibility
+The bridge expects a plugin named `ENDMC-Token-Premium` (fallback `HynelToken`) exposing public methods `getTokenBalance(OfflinePlayer)` and `setTokenBalance(OfflinePlayer, double)`. If your deployed Token JAR uses different method signatures or plugin.yml name, adjust `settings.token-plugin-name` and `settings.token-methods` in `config.yml` or adapt `TokenBridge.java`.
