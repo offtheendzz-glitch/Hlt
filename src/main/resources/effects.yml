@@ -1,0 +1,1202 @@
+# 100 vanilla-only kill cosmetics. No resource pack required.
+effects:
+  kill_001:
+    name: "Arc Finish 001"
+    category: "Arcane"
+    price: 100
+    icon: "NETHER_STAR"
+    particle: "CRIT"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    shape: "BURST"
+    count: 24
+    spread: 0.65
+    duration: 12
+    description: "Burst finisher with crit particles."
+  kill_002:
+    name: "Nova Finish 002"
+    category: "Elemental"
+    price: 110
+    icon: "AMETHYST_SHARD"
+    particle: "ENCHANT"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    shape: "RING"
+    count: 31
+    spread: 0.87
+    duration: 14
+    description: "Ring finisher with enchant particles."
+  kill_003:
+    name: "Phantom Finish 003"
+    category: "Nature"
+    price: 120
+    icon: "DIAMOND"
+    particle: "PORTAL"
+    sound: "ENTITY_FIREWORK_ROCKET_BLAST"
+    shape: "SPIRAL"
+    count: 38
+    spread: 1.09
+    duration: 16
+    description: "Spiral finisher with portal particles."
+  kill_004:
+    name: "Eclipse Finish 004"
+    category: "Soul"
+    price: 130
+    icon: "EMERALD"
+    particle: "FLAME"
+    sound: "ENTITY_GENERIC_EXPLODE"
+    shape: "COLUMN"
+    count: 45
+    spread: 1.31
+    duration: 18
+    description: "Column finisher with flame particles."
+  kill_005:
+    name: "Storm Finish 005"
+    category: "Cosmic"
+    price: 140
+    icon: "GOLD_INGOT"
+    particle: "SOUL_FIRE_FLAME"
+    sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    shape: "WAVE"
+    count: 52
+    spread: 1.53
+    duration: 20
+    description: "Wave finisher with soul fire flame particles."
+  kill_006:
+    name: "Aurora Finish 006"
+    category: "Combat"
+    price: 100
+    icon: "IRON_INGOT"
+    particle: "HEART"
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    shape: "FOUNTAIN"
+    count: 59
+    spread: 1.75
+    duration: 22
+    description: "Fountain finisher with heart particles."
+  kill_007:
+    name: "Comet Finish 007"
+    category: "Vanilla"
+    price: 110
+    icon: "BLAZE_POWDER"
+    particle: "NOTE"
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    shape: "CROSS"
+    count: 66
+    spread: 1.97
+    duration: 24
+    description: "Cross finisher with note particles."
+  kill_008:
+    name: "Spirit Finish 008"
+    category: "Special"
+    price: 120
+    icon: "ENDER_PEARL"
+    particle: "CLOUD"
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    shape: "HEART"
+    count: 73
+    spread: 0.65
+    duration: 26
+    description: "Heart finisher with cloud particles."
+  kill_009:
+    name: "Inferno Finish 009"
+    category: "Arcane"
+    price: 130
+    icon: "FIRE_CHARGE"
+    particle: "WITCH"
+    sound: "ENTITY_WITHER_SPAWN"
+    shape: "SNOWBURST"
+    count: 25
+    spread: 0.87
+    duration: 28
+    description: "Snowburst finisher with witch particles."
+  kill_010:
+    name: "Snowball Scatter"
+    category: "Elemental"
+    price: 140
+    icon: "SNOWBALL"
+    particle: "TOTEM_OF_UNDYING"
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    shape: "SNOWBURST"
+    count: 32
+    spread: 1.09
+    duration: 12
+    description: "Snowball particles scatter outward and fade quickly; no damage or explosion."
+  kill_011:
+    name: "Echo Finish 011"
+    category: "Nature"
+    price: 150
+    icon: "HEART_OF_THE_SEA"
+    particle: "HAPPY_VILLAGER"
+    sound: "ENTITY_ALLAY_AMBIENT_WITH_ITEM"
+    shape: "RING"
+    count: 39
+    spread: 1.31
+    duration: 14
+    description: "Ring finisher with happy villager particles."
+  kill_012:
+    name: "Solar Finish 012"
+    category: "Soul"
+    price: 160
+    icon: "TOTEM_OF_UNDYING"
+    particle: "ELECTRIC_SPARK"
+    sound: "ENTITY_BLAZE_SHOOT"
+    shape: "SPIRAL"
+    count: 46
+    spread: 1.53
+    duration: 16
+    description: "Spiral finisher with electric spark particles."
+  kill_013:
+    name: "Lunar Finish 013"
+    category: "Cosmic"
+    price: 170
+    icon: "PRISMARINE_CRYSTALS"
+    particle: "GLOW"
+    sound: "ENTITY_GHAST_SHOOT"
+    shape: "COLUMN"
+    count: 53
+    spread: 1.75
+    duration: 18
+    description: "Column finisher with glow particles."
+  kill_014:
+    name: "Void Finish 014"
+    category: "Combat"
+    price: 180
+    icon: "GLOWSTONE_DUST"
+    particle: "END_ROD"
+    sound: "ENTITY_WARDEN_SONIC_BOOM"
+    shape: "WAVE"
+    count: 60
+    spread: 1.97
+    duration: 20
+    description: "Wave finisher with end rod particles."
+  kill_015:
+    name: "Prism Finish 015"
+    category: "Vanilla"
+    price: 190
+    icon: "PHANTOM_MEMBRANE"
+    particle: "FIREWORK"
+    sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+    shape: "FOUNTAIN"
+    count: 67
+    spread: 0.65
+    duration: 22
+    description: "Fountain finisher with firework particles."
+  kill_016:
+    name: "Thunder Finish 016"
+    category: "Special"
+    price: 150
+    icon: "DRAGON_BREATH"
+    particle: "DRAGON_BREATH"
+    sound: "BLOCK_BEACON_ACTIVATE"
+    shape: "CROSS"
+    count: 74
+    spread: 0.87
+    duration: 24
+    description: "Cross finisher with dragon breath particles."
+  kill_017:
+    name: "Bloom Finish 017"
+    category: "Arcane"
+    price: 160
+    icon: "EXPERIENCE_BOTTLE"
+    particle: "SCRAPE"
+    sound: "BLOCK_RESPAWN_ANCHOR_CHARGE"
+    shape: "HEART"
+    count: 26
+    spread: 1.09
+    duration: 26
+    description: "Heart finisher with scrape particles."
+  kill_018:
+    name: "Rift Finish 018"
+    category: "Elemental"
+    price: 170
+    icon: "FIREWORK_STAR"
+    particle: "WAX_ON"
+    sound: "ENTITY_EVOKER_PREPARE_SUMMON"
+    shape: "SNOWBURST"
+    count: 33
+    spread: 1.31
+    duration: 28
+    description: "Snowburst finisher with wax on particles."
+  kill_019:
+    name: "Glacier Finish 019"
+    category: "Nature"
+    price: 180
+    icon: "SCULK_CATALYST"
+    particle: "WAX_OFF"
+    sound: "ENTITY_ILLUSIONER_MIRROR_MOVE"
+    shape: "BURST"
+    count: 40
+    spread: 1.53
+    duration: 12
+    description: "Burst finisher with wax off particles."
+  kill_020:
+    name: "Mystic Finish 020"
+    category: "Soul"
+    price: 190
+    icon: "ECHO_SHARD"
+    particle: "CHERRY_LEAVES"
+    sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+    shape: "RING"
+    count: 47
+    spread: 1.75
+    duration: 14
+    description: "Ring finisher with cherry leaves particles."
+  kill_021:
+    name: "Arc Finish 021"
+    category: "Cosmic"
+    price: 200
+    icon: "NETHER_STAR"
+    particle: "SNOWFLAKE"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    shape: "SPIRAL"
+    count: 54
+    spread: 1.97
+    duration: 16
+    description: "Spiral finisher with snowflake particles."
+  kill_022:
+    name: "Nova Finish 022"
+    category: "Combat"
+    price: 210
+    icon: "AMETHYST_SHARD"
+    particle: "ASH"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    shape: "COLUMN"
+    count: 61
+    spread: 0.65
+    duration: 18
+    description: "Column finisher with ash particles."
+  kill_023:
+    name: "Phantom Finish 023"
+    category: "Vanilla"
+    price: 220
+    icon: "DIAMOND"
+    particle: "WHITE_ASH"
+    sound: "ENTITY_FIREWORK_ROCKET_BLAST"
+    shape: "WAVE"
+    count: 68
+    spread: 0.87
+    duration: 20
+    description: "Wave finisher with white ash particles."
+  kill_024:
+    name: "Eclipse Finish 024"
+    category: "Special"
+    price: 230
+    icon: "EMERALD"
+    particle: "SCULK_SOUL"
+    sound: "ENTITY_GENERIC_EXPLODE"
+    shape: "FOUNTAIN"
+    count: 75
+    spread: 1.09
+    duration: 22
+    description: "Fountain finisher with sculk soul particles."
+  kill_025:
+    name: "Storm Finish 025"
+    category: "Arcane"
+    price: 240
+    icon: "GOLD_INGOT"
+    particle: "SOUL"
+    sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    shape: "CROSS"
+    count: 27
+    spread: 1.31
+    duration: 24
+    description: "Cross finisher with soul particles."
+  kill_026:
+    name: "Aurora Finish 026"
+    category: "Elemental"
+    price: 200
+    icon: "IRON_INGOT"
+    particle: "SONIC_BOOM"
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    shape: "HEART"
+    count: 34
+    spread: 1.53
+    duration: 26
+    description: "Heart finisher with sonic boom particles."
+  kill_027:
+    name: "Comet Finish 027"
+    category: "Nature"
+    price: 210
+    icon: "BLAZE_POWDER"
+    particle: "BUBBLE"
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    shape: "SNOWBURST"
+    count: 41
+    spread: 1.75
+    duration: 28
+    description: "Snowburst finisher with bubble particles."
+  kill_028:
+    name: "Spirit Finish 028"
+    category: "Soul"
+    price: 220
+    icon: "ENDER_PEARL"
+    particle: "DOLPHIN"
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    shape: "BURST"
+    count: 48
+    spread: 1.97
+    duration: 12
+    description: "Burst finisher with dolphin particles."
+  kill_029:
+    name: "Inferno Finish 029"
+    category: "Cosmic"
+    price: 230
+    icon: "FIRE_CHARGE"
+    particle: "NAUTILUS"
+    sound: "ENTITY_WITHER_SPAWN"
+    shape: "RING"
+    count: 55
+    spread: 0.65
+    duration: 14
+    description: "Ring finisher with nautilus particles."
+  kill_030:
+    name: "Frost Finish 030"
+    category: "Combat"
+    price: 240
+    icon: "SNOWBALL"
+    particle: "COMPOSTER"
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    shape: "SPIRAL"
+    count: 62
+    spread: 0.87
+    duration: 16
+    description: "Spiral finisher with composter particles."
+  kill_031:
+    name: "Echo Finish 031"
+    category: "Vanilla"
+    price: 250
+    icon: "HEART_OF_THE_SEA"
+    particle: "FALLING_HONEY"
+    sound: "ENTITY_ALLAY_AMBIENT_WITH_ITEM"
+    shape: "COLUMN"
+    count: 69
+    spread: 1.09
+    duration: 18
+    description: "Column finisher with falling honey particles."
+  kill_032:
+    name: "Solar Finish 032"
+    category: "Special"
+    price: 260
+    icon: "TOTEM_OF_UNDYING"
+    particle: "DRIPPING_LAVA"
+    sound: "ENTITY_BLAZE_SHOOT"
+    shape: "WAVE"
+    count: 76
+    spread: 1.31
+    duration: 20
+    description: "Wave finisher with dripping lava particles."
+  kill_033:
+    name: "Lunar Finish 033"
+    category: "Arcane"
+    price: 270
+    icon: "PRISMARINE_CRYSTALS"
+    particle: "LAVA"
+    sound: "ENTITY_GHAST_SHOOT"
+    shape: "FOUNTAIN"
+    count: 28
+    spread: 1.53
+    duration: 22
+    description: "Fountain finisher with lava particles."
+  kill_034:
+    name: "Void Finish 034"
+    category: "Elemental"
+    price: 280
+    icon: "GLOWSTONE_DUST"
+    particle: "SMOKE"
+    sound: "ENTITY_WARDEN_SONIC_BOOM"
+    shape: "CROSS"
+    count: 35
+    spread: 1.75
+    duration: 24
+    description: "Cross finisher with smoke particles."
+  kill_035:
+    name: "Prism Finish 035"
+    category: "Nature"
+    price: 290
+    icon: "PHANTOM_MEMBRANE"
+    particle: "LARGE_SMOKE"
+    sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+    shape: "HEART"
+    count: 42
+    spread: 1.97
+    duration: 26
+    description: "Heart finisher with large smoke particles."
+  kill_036:
+    name: "Thunder Finish 036"
+    category: "Soul"
+    price: 250
+    icon: "DRAGON_BREATH"
+    particle: "SQUID_INK"
+    sound: "BLOCK_BEACON_ACTIVATE"
+    shape: "SNOWBURST"
+    count: 49
+    spread: 0.65
+    duration: 28
+    description: "Snowburst finisher with squid ink particles."
+  kill_037:
+    name: "Bloom Finish 037"
+    category: "Cosmic"
+    price: 260
+    icon: "EXPERIENCE_BOTTLE"
+    particle: "GUST"
+    sound: "BLOCK_RESPAWN_ANCHOR_CHARGE"
+    shape: "BURST"
+    count: 56
+    spread: 0.87
+    duration: 12
+    description: "Burst finisher with gust particles."
+  kill_038:
+    name: "Rift Finish 038"
+    category: "Combat"
+    price: 270
+    icon: "FIREWORK_STAR"
+    particle: "GUST_EMITTER_SMALL"
+    sound: "ENTITY_EVOKER_PREPARE_SUMMON"
+    shape: "RING"
+    count: 63
+    spread: 1.09
+    duration: 14
+    description: "Ring finisher with gust emitter small particles."
+  kill_039:
+    name: "Glacier Finish 039"
+    category: "Vanilla"
+    price: 280
+    icon: "SCULK_CATALYST"
+    particle: "TRIAL_SPAWNER_DETECTION"
+    sound: "ENTITY_ILLUSIONER_MIRROR_MOVE"
+    shape: "SPIRAL"
+    count: 70
+    spread: 1.31
+    duration: 16
+    description: "Spiral finisher with trial spawner detection particles."
+  kill_040:
+    name: "Mystic Finish 040"
+    category: "Special"
+    price: 290
+    icon: "ECHO_SHARD"
+    particle: "OMINOUS_SPAWNING"
+    sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+    shape: "COLUMN"
+    count: 77
+    spread: 1.53
+    duration: 18
+    description: "Column finisher with ominous spawning particles."
+  kill_041:
+    name: "Arc Finish 041"
+    category: "Arcane"
+    price: 300
+    icon: "NETHER_STAR"
+    particle: "RAID_OMEN"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    shape: "WAVE"
+    count: 29
+    spread: 1.75
+    duration: 20
+    description: "Wave finisher with raid omen particles."
+  kill_042:
+    name: "Nova Finish 042"
+    category: "Elemental"
+    price: 310
+    icon: "AMETHYST_SHARD"
+    particle: "ANGRY_VILLAGER"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    shape: "FOUNTAIN"
+    count: 36
+    spread: 1.97
+    duration: 22
+    description: "Fountain finisher with angry villager particles."
+  kill_043:
+    name: "Phantom Finish 043"
+    category: "Nature"
+    price: 320
+    icon: "DIAMOND"
+    particle: "DAMAGE_INDICATOR"
+    sound: "ENTITY_FIREWORK_ROCKET_BLAST"
+    shape: "CROSS"
+    count: 43
+    spread: 0.65
+    duration: 24
+    description: "Cross finisher with damage indicator particles."
+  kill_044:
+    name: "Eclipse Finish 044"
+    category: "Soul"
+    price: 330
+    icon: "EMERALD"
+    particle: "POOF"
+    sound: "ENTITY_GENERIC_EXPLODE"
+    shape: "HEART"
+    count: 50
+    spread: 0.87
+    duration: 26
+    description: "Heart finisher with poof particles."
+  kill_045:
+    name: "Storm Finish 045"
+    category: "Cosmic"
+    price: 340
+    icon: "GOLD_INGOT"
+    particle: "EXPLOSION"
+    sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    shape: "SNOWBURST"
+    count: 57
+    spread: 1.09
+    duration: 28
+    description: "Snowburst finisher with explosion particles."
+  kill_046:
+    name: "Aurora Finish 046"
+    category: "Combat"
+    price: 300
+    icon: "IRON_INGOT"
+    particle: "EXPLOSION_EMITTER"
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    shape: "BURST"
+    count: 64
+    spread: 1.31
+    duration: 12
+    description: "Burst finisher with explosion emitter particles."
+  kill_047:
+    name: "Comet Finish 047"
+    category: "Vanilla"
+    price: 310
+    icon: "BLAZE_POWDER"
+    particle: "FALLING_OBSIDIAN_TEAR"
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    shape: "RING"
+    count: 71
+    spread: 1.53
+    duration: 14
+    description: "Ring finisher with falling obsidian tear particles."
+  kill_048:
+    name: "Spirit Finish 048"
+    category: "Special"
+    price: 320
+    icon: "ENDER_PEARL"
+    particle: "REVERSE_PORTAL"
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    shape: "SPIRAL"
+    count: 78
+    spread: 1.75
+    duration: 16
+    description: "Spiral finisher with reverse portal particles."
+  kill_049:
+    name: "Inferno Finish 049"
+    category: "Arcane"
+    price: 330
+    icon: "FIRE_CHARGE"
+    particle: "WARPED_SPORE"
+    sound: "ENTITY_WITHER_SPAWN"
+    shape: "COLUMN"
+    count: 30
+    spread: 1.97
+    duration: 18
+    description: "Column finisher with warped spore particles."
+  kill_050:
+    name: "Frost Finish 050"
+    category: "Elemental"
+    price: 340
+    icon: "SNOWBALL"
+    particle: "CRIMSON_SPORE"
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    shape: "WAVE"
+    count: 37
+    spread: 0.65
+    duration: 20
+    description: "Wave finisher with crimson spore particles."
+  kill_051:
+    name: "Echo Finish 051"
+    category: "Nature"
+    price: 350
+    icon: "HEART_OF_THE_SEA"
+    particle: "SPORE_BLOSSOM_AIR"
+    sound: "ENTITY_ALLAY_AMBIENT_WITH_ITEM"
+    shape: "FOUNTAIN"
+    count: 44
+    spread: 0.87
+    duration: 22
+    description: "Fountain finisher with spore blossom air particles."
+  kill_052:
+    name: "Solar Finish 052"
+    category: "Soul"
+    price: 360
+    icon: "TOTEM_OF_UNDYING"
+    particle: "DRIPPING_WATER"
+    sound: "ENTITY_BLAZE_SHOOT"
+    shape: "CROSS"
+    count: 51
+    spread: 1.09
+    duration: 24
+    description: "Cross finisher with dripping water particles."
+  kill_053:
+    name: "Lunar Finish 053"
+    category: "Cosmic"
+    price: 370
+    icon: "PRISMARINE_CRYSTALS"
+    particle: "FALLING_WATER"
+    sound: "ENTITY_GHAST_SHOOT"
+    shape: "HEART"
+    count: 58
+    spread: 1.31
+    duration: 26
+    description: "Heart finisher with falling water particles."
+  kill_054:
+    name: "Void Finish 054"
+    category: "Combat"
+    price: 380
+    icon: "GLOWSTONE_DUST"
+    particle: "BUBBLE_POP"
+    sound: "ENTITY_WARDEN_SONIC_BOOM"
+    shape: "SNOWBURST"
+    count: 65
+    spread: 1.53
+    duration: 28
+    description: "Snowburst finisher with bubble pop particles."
+  kill_055:
+    name: "Prism Finish 055"
+    category: "Vanilla"
+    price: 390
+    icon: "PHANTOM_MEMBRANE"
+    particle: "SPLASH"
+    sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+    shape: "BURST"
+    count: 72
+    spread: 1.75
+    duration: 12
+    description: "Burst finisher with splash particles."
+  kill_056:
+    name: "Thunder Finish 056"
+    category: "Special"
+    price: 350
+    icon: "DRAGON_BREATH"
+    particle: "FISHING"
+    sound: "BLOCK_BEACON_ACTIVATE"
+    shape: "RING"
+    count: 24
+    spread: 1.97
+    duration: 14
+    description: "Ring finisher with fishing particles."
+  kill_057:
+    name: "Bloom Finish 057"
+    category: "Arcane"
+    price: 360
+    icon: "EXPERIENCE_BOTTLE"
+    particle: "ITEM_SLIME"
+    sound: "BLOCK_RESPAWN_ANCHOR_CHARGE"
+    shape: "SPIRAL"
+    count: 31
+    spread: 0.65
+    duration: 16
+    description: "Spiral finisher with item slime particles."
+  kill_058:
+    name: "Rift Finish 058"
+    category: "Elemental"
+    price: 370
+    icon: "FIREWORK_STAR"
+    particle: "ITEM_SNOWBALL"
+    sound: "ENTITY_EVOKER_PREPARE_SUMMON"
+    shape: "COLUMN"
+    count: 38
+    spread: 0.87
+    duration: 18
+    description: "Column finisher with item snowball particles."
+  kill_059:
+    name: "Glacier Finish 059"
+    category: "Nature"
+    price: 380
+    icon: "SCULK_CATALYST"
+    particle: "CRIT"
+    sound: "ENTITY_ILLUSIONER_MIRROR_MOVE"
+    shape: "WAVE"
+    count: 45
+    spread: 1.09
+    duration: 20
+    description: "Wave finisher with crit particles."
+  kill_060:
+    name: "Mystic Finish 060"
+    category: "Soul"
+    price: 390
+    icon: "ECHO_SHARD"
+    particle: "ENCHANT"
+    sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+    shape: "FOUNTAIN"
+    count: 52
+    spread: 1.31
+    duration: 22
+    description: "Fountain finisher with enchant particles."
+  kill_061:
+    name: "Arc Finish 061"
+    category: "Cosmic"
+    price: 400
+    icon: "NETHER_STAR"
+    particle: "PORTAL"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    shape: "CROSS"
+    count: 59
+    spread: 1.53
+    duration: 24
+    description: "Cross finisher with portal particles."
+  kill_062:
+    name: "Nova Finish 062"
+    category: "Combat"
+    price: 410
+    icon: "AMETHYST_SHARD"
+    particle: "FLAME"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    shape: "HEART"
+    count: 66
+    spread: 1.75
+    duration: 26
+    description: "Heart finisher with flame particles."
+  kill_063:
+    name: "Phantom Finish 063"
+    category: "Vanilla"
+    price: 420
+    icon: "DIAMOND"
+    particle: "SOUL_FIRE_FLAME"
+    sound: "ENTITY_FIREWORK_ROCKET_BLAST"
+    shape: "SNOWBURST"
+    count: 73
+    spread: 1.97
+    duration: 28
+    description: "Snowburst finisher with soul fire flame particles."
+  kill_064:
+    name: "Eclipse Finish 064"
+    category: "Special"
+    price: 430
+    icon: "EMERALD"
+    particle: "HEART"
+    sound: "ENTITY_GENERIC_EXPLODE"
+    shape: "BURST"
+    count: 25
+    spread: 0.65
+    duration: 12
+    description: "Burst finisher with heart particles."
+  kill_065:
+    name: "Storm Finish 065"
+    category: "Arcane"
+    price: 440
+    icon: "GOLD_INGOT"
+    particle: "NOTE"
+    sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    shape: "RING"
+    count: 32
+    spread: 0.87
+    duration: 14
+    description: "Ring finisher with note particles."
+  kill_066:
+    name: "Aurora Finish 066"
+    category: "Elemental"
+    price: 400
+    icon: "IRON_INGOT"
+    particle: "CLOUD"
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    shape: "SPIRAL"
+    count: 39
+    spread: 1.09
+    duration: 16
+    description: "Spiral finisher with cloud particles."
+  kill_067:
+    name: "Comet Finish 067"
+    category: "Nature"
+    price: 410
+    icon: "BLAZE_POWDER"
+    particle: "WITCH"
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    shape: "COLUMN"
+    count: 46
+    spread: 1.31
+    duration: 18
+    description: "Column finisher with witch particles."
+  kill_068:
+    name: "Spirit Finish 068"
+    category: "Soul"
+    price: 420
+    icon: "ENDER_PEARL"
+    particle: "TOTEM_OF_UNDYING"
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    shape: "WAVE"
+    count: 53
+    spread: 1.53
+    duration: 20
+    description: "Wave finisher with totem of undying particles."
+  kill_069:
+    name: "Inferno Finish 069"
+    category: "Cosmic"
+    price: 430
+    icon: "FIRE_CHARGE"
+    particle: "HAPPY_VILLAGER"
+    sound: "ENTITY_WITHER_SPAWN"
+    shape: "FOUNTAIN"
+    count: 60
+    spread: 1.75
+    duration: 22
+    description: "Fountain finisher with happy villager particles."
+  kill_070:
+    name: "Frost Finish 070"
+    category: "Combat"
+    price: 440
+    icon: "SNOWBALL"
+    particle: "ELECTRIC_SPARK"
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    shape: "CROSS"
+    count: 67
+    spread: 1.97
+    duration: 24
+    description: "Cross finisher with electric spark particles."
+  kill_071:
+    name: "Echo Finish 071"
+    category: "Vanilla"
+    price: 450
+    icon: "HEART_OF_THE_SEA"
+    particle: "GLOW"
+    sound: "ENTITY_ALLAY_AMBIENT_WITH_ITEM"
+    shape: "HEART"
+    count: 74
+    spread: 0.65
+    duration: 26
+    description: "Heart finisher with glow particles."
+  kill_072:
+    name: "Solar Finish 072"
+    category: "Special"
+    price: 460
+    icon: "TOTEM_OF_UNDYING"
+    particle: "END_ROD"
+    sound: "ENTITY_BLAZE_SHOOT"
+    shape: "SNOWBURST"
+    count: 26
+    spread: 0.87
+    duration: 28
+    description: "Snowburst finisher with end rod particles."
+  kill_073:
+    name: "Lunar Finish 073"
+    category: "Arcane"
+    price: 470
+    icon: "PRISMARINE_CRYSTALS"
+    particle: "FIREWORK"
+    sound: "ENTITY_GHAST_SHOOT"
+    shape: "BURST"
+    count: 33
+    spread: 1.09
+    duration: 12
+    description: "Burst finisher with firework particles."
+  kill_074:
+    name: "Void Finish 074"
+    category: "Elemental"
+    price: 480
+    icon: "GLOWSTONE_DUST"
+    particle: "DRAGON_BREATH"
+    sound: "ENTITY_WARDEN_SONIC_BOOM"
+    shape: "RING"
+    count: 40
+    spread: 1.31
+    duration: 14
+    description: "Ring finisher with dragon breath particles."
+  kill_075:
+    name: "Prism Finish 075"
+    category: "Nature"
+    price: 490
+    icon: "PHANTOM_MEMBRANE"
+    particle: "SCRAPE"
+    sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+    shape: "SPIRAL"
+    count: 47
+    spread: 1.53
+    duration: 16
+    description: "Spiral finisher with scrape particles."
+  kill_076:
+    name: "Thunder Finish 076"
+    category: "Soul"
+    price: 450
+    icon: "DRAGON_BREATH"
+    particle: "WAX_ON"
+    sound: "BLOCK_BEACON_ACTIVATE"
+    shape: "COLUMN"
+    count: 54
+    spread: 1.75
+    duration: 18
+    description: "Column finisher with wax on particles."
+  kill_077:
+    name: "Bloom Finish 077"
+    category: "Cosmic"
+    price: 460
+    icon: "EXPERIENCE_BOTTLE"
+    particle: "WAX_OFF"
+    sound: "BLOCK_RESPAWN_ANCHOR_CHARGE"
+    shape: "WAVE"
+    count: 61
+    spread: 1.97
+    duration: 20
+    description: "Wave finisher with wax off particles."
+  kill_078:
+    name: "Rift Finish 078"
+    category: "Combat"
+    price: 470
+    icon: "FIREWORK_STAR"
+    particle: "CHERRY_LEAVES"
+    sound: "ENTITY_EVOKER_PREPARE_SUMMON"
+    shape: "FOUNTAIN"
+    count: 68
+    spread: 0.65
+    duration: 22
+    description: "Fountain finisher with cherry leaves particles."
+  kill_079:
+    name: "Glacier Finish 079"
+    category: "Vanilla"
+    price: 480
+    icon: "SCULK_CATALYST"
+    particle: "SNOWFLAKE"
+    sound: "ENTITY_ILLUSIONER_MIRROR_MOVE"
+    shape: "CROSS"
+    count: 75
+    spread: 0.87
+    duration: 24
+    description: "Cross finisher with snowflake particles."
+  kill_080:
+    name: "Mystic Finish 080"
+    category: "Special"
+    price: 490
+    icon: "ECHO_SHARD"
+    particle: "ASH"
+    sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+    shape: "HEART"
+    count: 27
+    spread: 1.09
+    duration: 26
+    description: "Heart finisher with ash particles."
+  kill_081:
+    name: "Arc Finish 081"
+    category: "Arcane"
+    price: 500
+    icon: "NETHER_STAR"
+    particle: "WHITE_ASH"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    shape: "SNOWBURST"
+    count: 34
+    spread: 1.31
+    duration: 28
+    description: "Snowburst finisher with white ash particles."
+  kill_082:
+    name: "Nova Finish 082"
+    category: "Elemental"
+    price: 510
+    icon: "AMETHYST_SHARD"
+    particle: "SCULK_SOUL"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    shape: "BURST"
+    count: 41
+    spread: 1.53
+    duration: 12
+    description: "Burst finisher with sculk soul particles."
+  kill_083:
+    name: "Phantom Finish 083"
+    category: "Nature"
+    price: 520
+    icon: "DIAMOND"
+    particle: "SOUL"
+    sound: "ENTITY_FIREWORK_ROCKET_BLAST"
+    shape: "RING"
+    count: 48
+    spread: 1.75
+    duration: 14
+    description: "Ring finisher with soul particles."
+  kill_084:
+    name: "Eclipse Finish 084"
+    category: "Soul"
+    price: 530
+    icon: "EMERALD"
+    particle: "SONIC_BOOM"
+    sound: "ENTITY_GENERIC_EXPLODE"
+    shape: "SPIRAL"
+    count: 55
+    spread: 1.97
+    duration: 16
+    description: "Spiral finisher with sonic boom particles."
+  kill_085:
+    name: "Storm Finish 085"
+    category: "Cosmic"
+    price: 540
+    icon: "GOLD_INGOT"
+    particle: "BUBBLE"
+    sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    shape: "COLUMN"
+    count: 62
+    spread: 0.65
+    duration: 18
+    description: "Column finisher with bubble particles."
+  kill_086:
+    name: "Aurora Finish 086"
+    category: "Combat"
+    price: 500
+    icon: "IRON_INGOT"
+    particle: "DOLPHIN"
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    shape: "WAVE"
+    count: 69
+    spread: 0.87
+    duration: 20
+    description: "Wave finisher with dolphin particles."
+  kill_087:
+    name: "Comet Finish 087"
+    category: "Vanilla"
+    price: 510
+    icon: "BLAZE_POWDER"
+    particle: "NAUTILUS"
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    shape: "FOUNTAIN"
+    count: 76
+    spread: 1.09
+    duration: 22
+    description: "Fountain finisher with nautilus particles."
+  kill_088:
+    name: "Spirit Finish 088"
+    category: "Special"
+    price: 520
+    icon: "ENDER_PEARL"
+    particle: "COMPOSTER"
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    shape: "CROSS"
+    count: 28
+    spread: 1.31
+    duration: 24
+    description: "Cross finisher with composter particles."
+  kill_089:
+    name: "Inferno Finish 089"
+    category: "Arcane"
+    price: 530
+    icon: "FIRE_CHARGE"
+    particle: "FALLING_HONEY"
+    sound: "ENTITY_WITHER_SPAWN"
+    shape: "HEART"
+    count: 35
+    spread: 1.53
+    duration: 26
+    description: "Heart finisher with falling honey particles."
+  kill_090:
+    name: "Frost Finish 090"
+    category: "Elemental"
+    price: 540
+    icon: "SNOWBALL"
+    particle: "DRIPPING_LAVA"
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    shape: "SNOWBURST"
+    count: 42
+    spread: 1.75
+    duration: 28
+    description: "Snowburst finisher with dripping lava particles."
+  kill_091:
+    name: "Echo Finish 091"
+    category: "Nature"
+    price: 550
+    icon: "HEART_OF_THE_SEA"
+    particle: "LAVA"
+    sound: "ENTITY_ALLAY_AMBIENT_WITH_ITEM"
+    shape: "BURST"
+    count: 49
+    spread: 1.97
+    duration: 12
+    description: "Burst finisher with lava particles."
+  kill_092:
+    name: "Solar Finish 092"
+    category: "Soul"
+    price: 560
+    icon: "TOTEM_OF_UNDYING"
+    particle: "SMOKE"
+    sound: "ENTITY_BLAZE_SHOOT"
+    shape: "RING"
+    count: 56
+    spread: 0.65
+    duration: 14
+    description: "Ring finisher with smoke particles."
+  kill_093:
+    name: "Lunar Finish 093"
+    category: "Cosmic"
+    price: 570
+    icon: "PRISMARINE_CRYSTALS"
+    particle: "LARGE_SMOKE"
+    sound: "ENTITY_GHAST_SHOOT"
+    shape: "SPIRAL"
+    count: 63
+    spread: 0.87
+    duration: 16
+    description: "Spiral finisher with large smoke particles."
+  kill_094:
+    name: "Void Finish 094"
+    category: "Combat"
+    price: 580
+    icon: "GLOWSTONE_DUST"
+    particle: "SQUID_INK"
+    sound: "ENTITY_WARDEN_SONIC_BOOM"
+    shape: "COLUMN"
+    count: 70
+    spread: 1.09
+    duration: 18
+    description: "Column finisher with squid ink particles."
+  kill_095:
+    name: "Prism Finish 095"
+    category: "Vanilla"
+    price: 590
+    icon: "PHANTOM_MEMBRANE"
+    particle: "GUST"
+    sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+    shape: "WAVE"
+    count: 77
+    spread: 1.31
+    duration: 20
+    description: "Wave finisher with gust particles."
+  kill_096:
+    name: "Thunder Finish 096"
+    category: "Special"
+    price: 550
+    icon: "DRAGON_BREATH"
+    particle: "GUST_EMITTER_SMALL"
+    sound: "BLOCK_BEACON_ACTIVATE"
+    shape: "FOUNTAIN"
+    count: 29
+    spread: 1.53
+    duration: 22
+    description: "Fountain finisher with gust emitter small particles."
+  kill_097:
+    name: "Bloom Finish 097"
+    category: "Arcane"
+    price: 560
+    icon: "EXPERIENCE_BOTTLE"
+    particle: "TRIAL_SPAWNER_DETECTION"
+    sound: "BLOCK_RESPAWN_ANCHOR_CHARGE"
+    shape: "CROSS"
+    count: 36
+    spread: 1.75
+    duration: 24
+    description: "Cross finisher with trial spawner detection particles."
+  kill_098:
+    name: "Rift Finish 098"
+    category: "Elemental"
+    price: 570
+    icon: "FIREWORK_STAR"
+    particle: "OMINOUS_SPAWNING"
+    sound: "ENTITY_EVOKER_PREPARE_SUMMON"
+    shape: "HEART"
+    count: 43
+    spread: 1.97
+    duration: 26
+    description: "Heart finisher with ominous spawning particles."
+  kill_099:
+    name: "Glacier Finish 099"
+    category: "Nature"
+    price: 580
+    icon: "SCULK_CATALYST"
+    particle: "RAID_OMEN"
+    sound: "ENTITY_ILLUSIONER_MIRROR_MOVE"
+    shape: "SNOWBURST"
+    count: 50
+    spread: 0.65
+    duration: 28
+    description: "Snowburst finisher with raid omen particles."
+  kill_100:
+    name: "Mystic Finish 100"
+    category: "Soul"
+    price: 590
+    icon: "ECHO_SHARD"
+    particle: "ANGRY_VILLAGER"
+    sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+    shape: "BURST"
+    count: 57
+    spread: 0.87
+    duration: 12
+    description: "Burst finisher with angry villager particles."

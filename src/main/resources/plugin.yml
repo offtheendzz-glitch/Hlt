@@ -1,17 +1,15 @@
 name: ENDMC-KillCosmetics
 version: 1.0.0
 main: site.endmc.cosmetics.KillCosmeticsPlugin
-api-version: '26.3'
 author: ENDMC
-description: 100 Token-purchasable kill cosmetics for ENDMC.
+api-version: '26.3'
 softdepend: [ENDMC-Token-Premium]
 commands:
   cos:
-    description: Open ENDMC Kill Cosmetics
-    usage: /cos [page|toggle|reload]
+    description: Open the ENDMC kill cosmetics menu
+    usage: /cos [open|toggle|unequip|reload]
     aliases: [cosmetics]
 permissions:
-  endmccosmetics.use:
-    default: true
   endmccosmetics.admin:
+    description: Reload ENDMC Kill Cosmetics
     default: op
