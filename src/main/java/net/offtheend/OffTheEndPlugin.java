@@ -78,7 +78,6 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
             case "rename" -> rename(player, args);
             case "stand" -> stand(player, args);
             case "follow" -> follow(player, args);
-            case "totem" -> totem(player, args);
             case "hp" -> health(player, args);
             default -> help(player);
         }
@@ -121,7 +120,8 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
         createCooldowns.put(player.getUniqueId(), now);
 
         setHealth(npc, getConfig().getDouble("default-health", 2048.0));
-        if (getConfig().getBoolean("totem-enabled-by-default", true)) equipTotem(npc);
+        npc.data().setPersistent("offtheend-totem", true);
+        equipTotem(npc);
         msg(player, "&aĐã tạo NPC &d" + npcName + " &7(ID: &f" + npc.getId() + "&7), skin: &f" + skinName);
     }
 
@@ -173,22 +173,6 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
         if (npc == null) return;
         npc.getNavigator().setTarget(player, true);
         msg(player, "&aNPC đang đi theo bạn.");
-    }
-
-    private void totem(Player player, String[] args) {
-        if (args.length < 3) {
-            msg(player, "&eDùng: /offtheend totem <id> <on|off>");
-            return;
-        }
-        NPC npc = findNpcById(player, args[1]);
-        if (npc == null) return;
-        boolean enabled = args[2].equalsIgnoreCase("on");
-        npc.data().setPersistent("offtheend-totem", enabled);
-        if (enabled) equipTotem(npc);
-        else if (npc.isSpawned() && npc.getEntity() instanceof Player bot) {
-            bot.getInventory().setItemInOffHand(new ItemStack(Material.AIR));
-        }
-        msg(player, enabled ? "&aĐã bật Totem." : "&cĐã tắt Totem.");
     }
 
     private void health(Player player, String[] args) {
@@ -282,7 +266,7 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
     public void onResurrect(EntityResurrectEvent event) {
         if (!(event.getEntity() instanceof Player bot)) return;
         NPC npc = registry.getNPC(bot);
-        if (npc == null || !npc.data().get("offtheend-totem", getConfig().getBoolean("totem-enabled-by-default", true))) return;
+        if (npc == null) return;
         Bukkit.getScheduler().runTask(this, () -> {
             if (npc.isSpawned() && npc.getEntity() instanceof Player current) {
                 equipTotem(npc);
@@ -310,7 +294,6 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
         sender.sendMessage(color("&f/offtheend skin <id> <player> &7- đổi skin"));
         sender.sendMessage(color("&f/offtheend stand <id> &7- đứng yên"));
         sender.sendMessage(color("&f/offtheend follow <id> &7- đi theo bạn"));
-        sender.sendMessage(color("&f/offtheend totem <id> <on|off> &7- Totem"));
         sender.sendMessage(color("&f/offtheend hp <id> <1-2048> &7- máu NPC"));
     }
 
@@ -319,9 +302,8 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (args.length == 1) return starts(List.of("help", "create", "list", "remove", "rename", "skin", "stand", "follow", "totem", "hp"), args[0]);
+        if (args.length == 1) return starts(List.of("help", "create", "list", "remove", "rename", "skin", "stand", "follow", "hp"), args[0]);
         if (args.length == 3 && args[0].equalsIgnoreCase("create")) return null;
-        if (args.length == 4 && args[0].equalsIgnoreCase("totem")) return starts(List.of("on", "off"), args[3]);
         return Collections.emptyList();
     }
 
