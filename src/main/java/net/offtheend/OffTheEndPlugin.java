@@ -46,6 +46,18 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
         Objects.requireNonNull(getCommand("offtheend")).setExecutor(this);
         Objects.requireNonNull(getCommand("offtheend")).setTabCompleter(this);
         Bukkit.getPluginManager().registerEvents(this, this);
+        // Keep a Totem in every active OffTheEnd NPC's off-hand.
+        // This is a safety net in case another mechanic/plugin changes its inventory.
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
+            for (NPC npc : registry) {
+                if (npc.isSpawned() && npc.getEntity() instanceof Player bot) {
+                    ItemStack offHand = bot.getInventory().getItemInOffHand();
+                    if (offHand.getType() != Material.TOTEM_OF_UNDYING || offHand.getAmount() < 1) {
+                        equipTotem(npc);
+                    }
+                }
+            }
+        }, 1L, 2L);
         getLogger().info("OffTheEnd enabled. Citizens NPC integration ready.");
     }
 
@@ -276,6 +288,7 @@ public final class OffTheEndPlugin extends JavaPlugin implements Listener, Comma
                     attribute.setBaseValue(hp);
                     current.setHealth(Math.min(hp, attribute.getValue()));
                 }
+                Bukkit.getScheduler().runTaskLater(this, () -> equipTotem(npc), 2L);
             }
         });
     }
