@@ -1,14 +1,11 @@
-settings:
-  title: '<gradient:#8A2BE2:#FF304F><bold>ENDMC KILL COSMETICS</bold></gradient>'
-  menu-size: 54
-  effects-per-page: 45
-  max-active-effects: 4
-  particle-budget-per-effect: 90
-  hide-by-default: false
-  preview-duration-ticks: 50
-  token-plugin-name: 'ENDMC-Token-Premium'
-  token-methods:
-    balance: 'getTokenBalance'
-    set-balance: 'setTokenBalance'
-messages:
-  prefix: '<gradient:#8A2BE2:#FF304F>[ENDMC Cosmetics]</gradient> '
+# Maximum number of NPCs owned by one player.
+max-npcs-per-player: 2
+
+# Default bot settings.
+default-health: 2048.0
+totem-enabled-by-default: true
+
+# Prevent command spam. Cooldown in seconds between create commands.
+create-cooldown-seconds: 5
+
+# NPCs are owned by their creator. Admins can manage all NPCs.

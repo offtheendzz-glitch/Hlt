@@ -1,15 +1,17 @@
-name: ENDMC-KillCosmetics
-version: 1.0.0
-main: site.endmc.cosmetics.KillCosmeticsPlugin
-author: ENDMC
-api-version: '26.3'
-softdepend: [ENDMC-Token-Premium]
+name: OffTheEnd
+version: '${version}'
+main: net.offtheend.OffTheEndPlugin
+api-version: '1.21'
+depend: [Citizens]
+author: OffTheEnd
+description: Player NPC training bots with per-player limits, skins and simple controls.
 commands:
-  cos:
-    description: Open the ENDMC kill cosmetics menu
-    usage: /cos [open|toggle|unequip|reload]
-    aliases: [cosmetics]
+  offtheend:
+    description: Manage your OffTheEnd NPC training bots.
+    usage: /offtheend help
+    aliases: [ote]
 permissions:
-  endmccosmetics.admin:
-    description: Reload ENDMC Kill Cosmetics
+  offtheend.use:
+    default: true
+  offtheend.admin:
     default: op
