@@ -1,29 +1,33 @@
-# OffTheEnd
+# ENDMC Gradient
 
-Player NPC training plugin for Paper, using Citizens.
+Plugin mở rộng màu chat cho LPC 3.7.2, lấy prefix/primary group từ LuckPerms và render bằng Adventure MiniMessage.
 
-## Requirements
-- Java 25
-- Paper server (default compile target: 1.21.11)
-- Citizens installed and enabled before OffTheEnd
+## Yêu cầu
+- Paper 1.21.11, Java 25
+- LuckPerms 5.x
+- LPC 3.7.2
 
 ## Build
-Upload the project to GitHub. The Actions workflow builds the JAR automatically.
-You can also run `gradle build` locally.
+```bash
+gradle clean build
+```
+JAR: `build/libs/ENDMC-Gradient-1.0.0.jar`
 
-If your server uses another Paper API version, override the Gradle property:
-`gradle build -PpaperVersion=YOUR_PAPER_API_VERSION`
+## Cài đặt
+1. Giữ `LPC-3.7.2.jar` và LuckPerms.
+2. Chép `ENDMC-Gradient-1.0.0.jar` vào `plugins/`.
+3. Khởi động server để tạo `plugins/ENDMC-Gradient/config.yml`.
+4. Chỉnh màu trong config rồi chạy `/endmcgradient reload`.
 
-## Commands
-- `/offtheend create <name> <skin-player>` — create a player NPC
-- `/offtheend list` — list your NPCs
-- `/offtheend remove <id>` — remove your NPC
-- `/offtheend rename <id> <new-name>` — rename it
-- `/offtheend skin <id> <player>` — change skin
-- `/offtheend stand <id>` — stop navigation
-- `/offtheend follow <id>` — follow the command sender
-- `/offtheend totem <id> <on|off>` — equip/re-equip a Totem after resurrection
-- `/offtheend hp <id> <1-2048>` — set max health
+## Cấu hình màu
+Dùng cú pháp MiniMessage:
+- Màu đơn: `<#FF1744>text</#FF1744>`
+- Gradient: `<gradient:#FF1744:#A855F7>text</gradient>`
+- Đậm: `<bold>text</bold>`
 
-Each player can create 2 NPCs by default. Configure `max-npcs-per-player` in `config.yml`.
-The NPC is a Citizens player NPC, not a real authenticated player account.
+Có thể cấu hình riêng theo primary group trong `groups:`.
+
+## Lưu ý kỹ thuật
+LPC 3.7.2 dùng `LegacyComponentSerializer` để parse format chat; serializer này không hiểu tag MiniMessage `<gradient>`. Vì vậy addon đăng ký renderer ở MONITOR để thay phần trình bày cuối cùng bằng Adventure Components. LPC vẫn được cài và LuckPerms vẫn là nguồn prefix/group. Hãy thử trên server test trước khi đưa lên server chính.
+
+Addon hiện dùng prefix của LuckPerms và tên Minecraft. Các metadata `username-color`/`message-color` hiện có trong LPC không được đọc lại vì chúng là legacy color string; màu được quản lý tập trung trong config ENDMC Gradient.

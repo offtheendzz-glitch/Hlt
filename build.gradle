@@ -2,26 +2,24 @@ plugins {
     id 'java'
 }
 
-group = 'net.offtheend'
-version = '2.0.2'
+group = 'net.endmc'
+version = '1.0.0'
 
 repositories {
     mavenCentral()
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
-    maven { url = 'https://repo.citizensnpcs.co/' }
-    // Citizens' transitive Libby dependency is published here.
-    maven { url = 'https://repo.alessiodp.com/releases/' }
+    maven { url = 'https://repo.lucko.me/' }
 }
 
 dependencies {
-    // Default targets Minecraft/Paper 1.21.11. Override with:
-    // gradle build -PpaperVersion=YOUR_PAPER_API_VERSION
-    compileOnly "io.papermc.paper:paper-api:${findProperty('paperVersion') ?: '1.21.11-R0.1-SNAPSHOT'}"
-    compileOnly "net.citizensnpcs:citizens-main:${findProperty('citizensVersion') ?: '2.0.38-SNAPSHOT'}"
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'net.luckperms:api:5.4'
 }
 
 java {
-    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -30,5 +28,12 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 processResources {
-    filesMatching('plugin.yml') { expand(version: project.version) }
+    filteringCharset = 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+jar {
+    archiveBaseName = 'ENDMC-Gradient'
 }
