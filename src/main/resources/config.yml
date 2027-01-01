@@ -1,10 +1,34 @@
-# Maximum number of NPCs owned by one player.
-max-npcs-per-player: 2
+# ENDMC Gradient - LPC 3.7.2 integration
+# Uses MiniMessage syntax. HEX and gradients are supported.
+# LPC and LuckPerms remain installed. This addon supplies the final chat renderer
+# so gradients are rendered as real Adventure components (LPC legacy serializer
+# cannot render MiniMessage <gradient> tags by itself).
 
-# Default bot settings.
-default-health: 2048.0
+chat:
+  # LuckPerms prefix is inserted as plain text, then decorated by this template.
+  # Example: <gradient:#FF1744:#A855F7>[KING]</gradient>
+  prefix: "<gradient:#FF1744:#A855F7>{prefix}</gradient> "
+  # Name color can be a solid HEX or a gradient.
+  name: "<gradient:#C58BFF:#7C3AED>{name}</gradient>"
+  separator: " <#8D79A8>» "
+  # Message gradient is applied across the full message text.
+  message: "<gradient:#FF758F:#A855F7>{message}</gradient>"
 
-# Prevent command spam. Cooldown in seconds between create commands.
-create-cooldown-seconds: 5
+# Optional per-LuckPerms-primary-group overrides.
+# Omit a field to inherit the global value above.
+groups:
+  owner:
+    prefix: "<gradient:#FF1744:#FF8A00><bold>{prefix}</bold></gradient> "
+    name: "<gradient:#FF758F:#C58BFF><bold>{name}</bold></gradient>"
+    message: "<#E6D5FF>{message}</#E6D5FF>"
+  king:
+    prefix: "<gradient:#F59E0B:#FFD700><bold>{prefix}</bold></gradient> "
+    name: "<#F5C26B>{name}</#F5C26B>"
+    message: "<gradient:#FDE68A:#F59E0B>{message}</gradient>"
 
-# NPCs are owned by their creator. Admins can manage all NPCs.
+# When true, message formatting codes typed by players are parsed as MiniMessage.
+# Keep false for safety; normal chat text remains literal and cannot inject tags.
+allow-player-minimessage: false
+
+# Commands:
+# /endmcgradient reload

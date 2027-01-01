@@ -1,17 +1,15 @@
-name: OffTheEnd
+name: ENDMC-Gradient
 version: '${version}'
-main: net.offtheend.OffTheEndPlugin
+main: net.endmc.gradient.ENDMCGradient
 api-version: '1.21'
-depend: [Citizens]
-author: OffTheEnd
-description: Player NPC training bots with per-player limits, skins and simple controls.
+depend: [LuckPerms, LPC]
+author: ENDMC
+description: Custom HEX and MiniMessage gradients for LPC chat using LuckPerms metadata.
 commands:
-  offtheend:
-    description: Manage your OffTheEnd NPC training bots.
-    usage: /offtheend help
-    aliases: [ote]
+  endmcgradient:
+    description: Reload ENDMC Gradient configuration
+    usage: /endmcgradient reload
+    permission: endmcgradient.admin
 permissions:
-  offtheend.use:
-    default: true
-  offtheend.admin:
+  endmcgradient.admin:
     default: op
