@@ -3,7 +3,6 @@ max-npcs-per-player: 2
 
 # Default bot settings.
 default-health: 2048.0
-totem-enabled-by-default: true
 
 # Prevent command spam. Cooldown in seconds between create commands.
 create-cooldown-seconds: 5
