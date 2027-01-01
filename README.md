@@ -31,3 +31,8 @@ Có thể cấu hình riêng theo primary group trong `groups:`.
 LPC 3.7.2 dùng `LegacyComponentSerializer` để parse format chat; serializer này không hiểu tag MiniMessage `<gradient>`. Vì vậy addon đăng ký renderer ở MONITOR để thay phần trình bày cuối cùng bằng Adventure Components. LPC vẫn được cài và LuckPerms vẫn là nguồn prefix/group. Hãy thử trên server test trước khi đưa lên server chính.
 
 Addon hiện dùng prefix của LuckPerms và tên Minecraft. Các metadata `username-color`/`message-color` hiện có trong LPC không được đọc lại vì chúng là legacy color string; màu được quản lý tập trung trong config ENDMC Gradient.
+
+
+## Rank gradients
+
+The default config includes gradients for `owner`, `king`, `legend`, `hero`, `elite`, `mvpplus`, `mvp`, `vipplus`, `vip`, and `default`. The group key must match the LuckPerms primary group (lowercase). Edit `plugins/ENDMC-Gradient/config.yml`, then run `/endmcgradient reload` or restart. This plugin supplies the final chat renderer; TAB remains responsible for tablist, nametag, and scoreboard.
