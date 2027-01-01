@@ -1,25 +1,29 @@
-# ENDMC Kill Cosmetics 1.0.0
+# OffTheEnd
 
-Paper 26.3 / Java 25. No resource pack required. All cosmetics use vanilla particles, sounds and GUI items.
+Player NPC training plugin for Paper, using Citizens.
 
-## Features
-- `/cos` and `/cosmetics` open the shop.
-- 100 configurable vanilla-only finishers in `effects.yml`.
-- GUI details, preview, purchase, equip and unequip.
-- Token bridge uses reflection against the ENDMC Token API methods `getTokenBalance(OfflinePlayer)` and `setTokenBalance(OfflinePlayer, double)`.
-- Player ownership, equipped effect and toggle are saved in `plugins/ENDMC-KillCosmetics/players.yml`.
-- `/cos toggle`, `/cos unequip`, `/cos reload` (admin permission).
-- Snowball Scatter is visual-only snowball item particles; no TNT, damage or block changes.
-- Per-effect particle budget and concurrent effect cap.
+## Requirements
+- Java 25
+- Paper server (default compile target: 1.21.11)
+- Citizens installed and enabled before OffTheEnd
 
 ## Build
-Requires JDK 25 and Gradle 8.14+ (Gradle can be installed locally or use the included GitHub Actions workflow). Run `gradle build`; output is `build/libs/ENDMC-KillCosmetics-1.0.0.jar`.
+Upload the project to GitHub. The Actions workflow builds the JAR automatically.
+You can also run `gradle build` locally.
 
-## Install
-1. Ensure ENDMC-Token-Premium is installed and enabled.
-2. Put the built JAR in `plugins/`.
-3. Restart Paper 26.3.
-4. Run `/cos` in game.
+If your server uses another Paper API version, override the Gradle property:
+`gradle build -PpaperVersion=YOUR_PAPER_API_VERSION`
 
-## Token compatibility
-The bridge expects a plugin named `ENDMC-Token-Premium` (fallback `HynelToken`) exposing public methods `getTokenBalance(OfflinePlayer)` and `setTokenBalance(OfflinePlayer, double)`. If your deployed Token JAR uses different method signatures or plugin.yml name, adjust `settings.token-plugin-name` and `settings.token-methods` in `config.yml` or adapt `TokenBridge.java`.
+## Commands
+- `/offtheend create <name> <skin-player>` — create a player NPC
+- `/offtheend list` — list your NPCs
+- `/offtheend remove <id>` — remove your NPC
+- `/offtheend rename <id> <new-name>` — rename it
+- `/offtheend skin <id> <player>` — change skin
+- `/offtheend stand <id>` — stop navigation
+- `/offtheend follow <id>` — follow the command sender
+- `/offtheend totem <id> <on|off>` — equip/re-equip a Totem after resurrection
+- `/offtheend hp <id> <1-2048>` — set max health
+
+Each player can create 2 NPCs by default. Configure `max-npcs-per-player` in `config.yml`.
+The NPC is a Citizens player NPC, not a real authenticated player account.

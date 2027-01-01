@@ -2,23 +2,31 @@ plugins {
     id 'java'
 }
 
-group = 'site.endmc'
-version = '1.0.0'
+group = 'net.offtheend'
+version = '2.0.0'
 
 repositories {
     mavenCentral()
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://repo.citizensnpcs.co/' }
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
+    // Default targets Minecraft/Paper 1.21.11. Override with:
+    // gradle build -PpaperVersion=YOUR_PAPER_API_VERSION
+    compileOnly "io.papermc.paper:paper-api:${findProperty('paperVersion') ?: '1.21.11-R0.1-SNAPSHOT'}"
+    compileOnly "net.citizensnpcs:citizens-main:${findProperty('citizensVersion') ?: '2.0.38-SNAPSHOT'}"
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
 }
 
- tasks.withType(JavaCompile).configureEach {
+tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 25
+}
+
+processResources {
+    filesMatching('plugin.yml') { expand(version: project.version) }
 }
