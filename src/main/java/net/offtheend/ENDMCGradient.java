@@ -23,7 +23,7 @@ public final class ENDMCGradient extends JavaPlugin {
 
         this.chatRenderer = new ChatRendererListener(this, luckPerms);
         getServer().getPluginManager().registerEvents(chatRenderer, this);
-        getLogger().info("ENDMC Gradient enabled; LPC remains installed as the chat plugin.");
+        getLogger().info("ENDMC Gradient enabled; it supplies the final chat renderer after LPC.");
     }
 
     @Override
